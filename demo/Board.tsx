@@ -2,7 +2,6 @@ import { useEffect, useState, useRef, useMemo } from 'react'
 import {
   Moon,
   Sun,
-  CodeXml,
   Wind,
   Plus,
   Minus,
@@ -33,6 +32,7 @@ import type { StickyNoteHandle, Tool, Note, Typeface, Format } from '../src'
 import { IconButton, Inspector, Toggle, types, Thumb } from './Inspector'
 import { makeItem, samples } from './samples'
 import type { Item } from './samples'
+import { WorkspaceHeader } from './WorkspaceHeader'
 
 const key = 'stickies-playground-v1'
 function init(): Item[] {
@@ -41,23 +41,6 @@ function init(): Item[] {
     if (saved?.length) return saved
   } catch {}
   return samples()
-}
-function Logo() {
-  return (
-    <svg
-      width="35"
-      height="36"
-      viewBox="0 0 39 39"
-      fill="none"
-      stroke="#222"
-      strokeWidth="2.4"
-      strokeLinejoin="round"
-    >
-      <path fill="#fff6cc" d="M4 9L29 3L35 29L10 35Z" />
-      <path fill="#ffe360" d="M9 4L36 8L33 27L23 34L5 31Z" />
-      <path fill="#fff7c9" d="M23 34L24 25L33 27Z" />
-    </svg>
-  )
 }
 type Modal = 'Library' | 'Docs' | 'Get code' | 'Reset board' | 'Clear board'
 const inkColors = ['#222222', '#ca3447', '#2758bd', '#187256', '#ffffff']
@@ -342,54 +325,41 @@ export function MyNote() {
   const selected = noteRefs.current.get(n.id)
   const bonded = n.contact ?? 1
   return (
-    <div className={'app' + (dark ? ' dark' : '') + (mobile ? ' open' : '')} data-revision={revision}>
-      <header>
-        <a className="brand" href="./" aria-label="Stickies home">
-          <Logo />
-          Stickies
-        </a>
-        <span className="version">v1.0</span>
-        <nav>
-          {['Playground', 'Library', 'Docs'].map((t) => (
-            <button
-              key={t}
-              aria-current={t === (modal ?? 'Playground') ? 'page' : undefined}
-              onClick={() => setModal(t === 'Playground' ? null : (t as Modal))}
-            >
-              {t}
-            </button>
-          ))}
-        </nav>
-        <div className="right">
-          <IconButton
-            label={dark ? 'Light mode' : 'Dark mode'}
-            onClick={() => {
-              setDark(!dark)
-              localStorage.setItem('stickies-theme', dark ? 'light' : 'dark')
-            }}
-          >
-            {dark ? <Sun /> : <Moon />}
-          </IconButton>
-          <i />
-          <button
-            className="primary"
-            onClick={() => {
-              setCopied(false)
-              setModal('Get code')
-            }}
-          >
-            <CodeXml />
-            Get code
-          </button>
-        </div>
-      </header>
+    <div
+      className={'app' + (dark ? ' dark' : '') + (mobile ? ' open' : '')}
+      data-revision={revision}
+      onPointerDownCapture={(e) => {
+        if (menu && !(e.target as Element).closest('.top-left')) setMenu(false)
+      }}
+    >
+      <WorkspaceHeader>
+        <button onClick={() => setModal('Library')}>Library</button>
+        <button onClick={() => setModal('Docs')}>Docs</button>
+        <IconButton
+          label={dark ? 'Light mode' : 'Dark mode'}
+          onClick={() => {
+            setDark(!dark)
+            localStorage.setItem('stickies-theme', dark ? 'light' : 'dark')
+          }}
+        >
+          {dark ? <Sun /> : <Moon />}
+        </IconButton>
+        <button
+          className="primary"
+          onClick={() => {
+            setCopied(false)
+            setModal('Get code')
+          }}
+        >
+          Get code
+        </button>
+      </WorkspaceHeader>
       <main>
         <div
           ref={board}
           data-paper-viewport=""
           className={'board ' + (tool === 'hand' ? 'panning' : '')}
           onPointerDown={(e) => {
-            setMenu(false)
             if ((e.target as HTMLElement).closest('button,input,select,.panel,.sk-note,.palette,.toolbar'))
               return
             panStart.current = [e.clientX - pan[0], e.clientY - pan[1]]
@@ -400,7 +370,6 @@ export function MyNote() {
           }}
           onPointerUp={() => (panStart.current = null)}
           onPointerCancel={() => (panStart.current = null)}
-          style={{ backgroundPosition: pan[0] + 'px ' + pan[1] + 'px' }}
         >
           <div
             className="world"
@@ -441,7 +410,6 @@ export function MyNote() {
             <IconButton label="Redo" disabled={!future.current.length} onClick={() => history(false)}>
               <Redo2 />
             </IconButton>
-            <i />
             <IconButton label="Board menu" active={menu} onClick={() => setMenu(!menu)}>
               <Ellipsis />
             </IconButton>
@@ -473,7 +441,9 @@ export function MyNote() {
                   <ArrowDownToLine />
                   Peel & drop
                 </button>
-                <hr />
+                <a className="menu-lab" href="?lab">
+                  Paper lab
+                </a>
                 <button
                   onClick={() => {
                     setMenu(false)
@@ -549,7 +519,7 @@ export function MyNote() {
               Re-stick {fallen.length} {fallen.length === 1 ? 'note' : 'notes'}
             </button>
           )}
-          <div className="toolbar panel">
+          <div className="toolbar panel" role="toolbar" aria-label="Note tools">
             {toolbar.map(([mode, title, Icon]) => (
               <IconButton key={mode} label={title} active={tool === mode} onClick={() => setMode(mode)}>
                 <Icon fill={mode === 'select' ? 'currentColor' : 'none'} />
@@ -568,8 +538,7 @@ export function MyNote() {
                 e.target.value = ''
               }}
             />
-            <i />
-            <button className="add" title="New note (N)" onClick={() => add()}>
+            <button className="add" aria-label="Add note" title="New note (N)" onClick={() => add()}>
               <Plus />
               <span>Add note</span>
             </button>
@@ -638,7 +607,6 @@ export function MyNote() {
             <IconButton label="Zoom in" onClick={() => setZoom(Math.min(3, zoom + 0.1))}>
               <Plus />
             </IconButton>
-            <i />
             <IconButton label="Recenter board" onClick={center}>
               <Maximize />
             </IconButton>

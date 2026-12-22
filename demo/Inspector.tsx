@@ -29,7 +29,7 @@ import type { Note, Format, Material, Pattern, Attachment } from '../src'
 export function IconButton({
   label,
   children,
-  active = false,
+  active,
   onClick,
   disabled = false,
 }: {
@@ -43,6 +43,7 @@ export function IconButton({
     <button
       className={'icon' + (active ? ' active' : '')}
       disabled={disabled}
+      aria-pressed={active}
       aria-label={label}
       title={label}
       onClick={onClick}
@@ -180,6 +181,7 @@ export function Inspector({
         {(['None', 'Pin', 'Tape', 'Clip'] as Attachment[]).map((a) => (
           <button
             key={a}
+            aria-pressed={n.attachment === a}
             className={n.attachment === a ? 'chosen' : ''}
             onClick={() => patch({ attachment: a })}
           >
@@ -195,10 +197,7 @@ export function Inspector({
   return (
     <aside>
       <div className="aside-top">
-        <h2>
-          <SlidersHorizontal />
-          Customize
-        </h2>
+        <h2>Customize</h2>
         <IconButton label="Reset note style" onClick={reset}>
           <RotateCcw />
         </IconButton>
@@ -231,6 +230,7 @@ export function Inspector({
                 {types.map((f, i) => (
                   <button
                     key={f}
+                    aria-pressed={n.format === f}
                     className={n.format === f ? 'chosen' : ''}
                     onClick={() =>
                       patch({
@@ -263,6 +263,7 @@ export function Inspector({
                     title={name}
                     key={name}
                     aria-label={name}
+                    aria-pressed={n.color === c}
                     style={{ background: c }}
                     className={c === n.color ? 'swatch picked' : 'swatch'}
                     onClick={() => patch({ color: c })}

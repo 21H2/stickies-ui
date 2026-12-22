@@ -2,7 +2,6 @@ import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Copy, Check } from 'lucide-react'
 import { StickyNote, stack, createText } from '../src'
 import { samples } from './samples'
-import '@fontsource-variable/archivo/standard.css'
 import './home.css'
 
 const grid: Record<string, number[]> = {
@@ -15,15 +14,6 @@ const grid: Record<string, number[]> = {
 function examples() {
   return samples().map((note) => {
     const [x, y] = grid[note.id]
-    if (note.id === 'drag') {
-      return {
-        ...note,
-        x,
-        y,
-        strokes: [],
-        blocks: [createText('Drag me', { x: 0, y: 12, width: 205, size: 36, align: 'center' })],
-      }
-    }
     return { ...note, x, y }
   })
 }

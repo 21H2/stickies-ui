@@ -108,4 +108,5 @@ For custom renderers, initialize `motion()`, call `advance(state, note, dt)` at 
 - `npm run test:interaction` checks fast releases, rotation, interrupted curls, touch and click-to-place.
 - `npm run test:material` exercises eight peel directions, pressure, touch, visibility parity and exposure recovery in Chromium.
 - `node tests/home.mjs` verifies responsive layouts, clipboard actions, note interactions, and navigation.
+- `node tests/workspaces.mjs` checks playground and lab controls, responsive layouts, font rendering, and settings export.
 - `node tests/view.mjs` captures desktop and mobile previews. `node tests/speed.mjs` measures the five-note wind scene.

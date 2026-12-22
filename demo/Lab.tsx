@@ -1,11 +1,12 @@
-import { ArrowLeft, Download, Hand, MousePointerClick, Wind, LayoutGrid, Check } from 'lucide-react'
-import { Fragment, useState, useEffect, useRef, useMemo } from 'react'
+import { Hand, MousePointerClick, Wind, LayoutGrid, Check } from 'lucide-react'
+import { Fragment, useState, useEffect, useLayoutEffect, useRef, useMemo } from 'react'
 import { StickyNote, createNote, createText, colors, stock, formats } from '../src'
 import type { Note } from '../src'
 import { counters } from '../src/renderer'
 import { defaults } from '../src/settings'
 import type { Settings } from '../src/settings'
 import { samples } from './samples'
+import { WorkspaceHeader } from './WorkspaceHeader'
 import './lab.css'
 import { Calibration } from './Calibration'
 const controls: [keyof Settings, string, number, number, number][] = [
@@ -129,23 +130,31 @@ export default function Lab() {
   const [width, height] = formats[format]
   const strideX = width + 24,
     strideY = height + 24
-  function fittedSize(f: Note['format']) {
-    const [w, h] = formats[f]
-    const narrow = innerWidth <= 620
-    return Math.max(
+  const bed = useRef<HTMLDivElement>(null)
+  const [area, setArea] = useState({ width: 0, height: 0 })
+  useLayoutEffect(() => {
+    const node = bed.current!
+    const measure = () => setArea({ width: node.clientWidth, height: node.clientHeight })
+    const observer = new ResizeObserver(measure)
+    observer.observe(node)
+    measure()
+    return () => observer.disconnect()
+  }, [])
+  const [manualZoom, scale] = useState<number | null>(null)
+  const zoom =
+    manualZoom ??
+    Math.max(
       0.15,
       Math.min(
         count === 1 ? 1.55 : 1,
-        (innerWidth - (narrow ? 24 : 340)) / (cols * (w + 24)),
-        (innerHeight * (narrow ? 0.48 : 1) - (narrow ? 82 : 124)) / (Math.ceil(count / cols) * (h + 24)),
+        (area.width - 24) / (cols * strideX),
+        (area.height - (area.width <= 620 ? 94 : 138)) / (Math.ceil(count / cols) * strideY),
       ),
     )
-  }
-  const [zoom, scale] = useState(() => fittedSize(format))
   function arrange(f: Note['format']) {
     const [w, h] = formats[f]
     setFormat(f)
-    scale(fittedSize(f))
+    scale(null)
     sort(Array.from({ length: count }, (_, i) => i))
     setNotes((old) =>
       old.map((n, i) => ({
@@ -199,7 +208,20 @@ export default function Lab() {
   }
   return (
     <div className="lab">
-      <div className="testbed" data-paper-viewport="" data-pickup={pickup}>
+      <WorkspaceHeader lab>
+        <button onClick={() => location.reload()} aria-label="Restore defaults">
+          Reset
+        </button>
+        <a
+          className="primary"
+          aria-label="Save paper settings"
+          download="paper.json"
+          href={'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(preset, null, 2))}
+        >
+          Save<span>settings</span>
+        </a>
+      </WorkspaceHeader>
+      <div className="testbed" ref={bed} data-paper-viewport="" data-pickup={pickup}>
         <div className="lab-guide" aria-live="polite">
           <span className="ready">
             {pickup === 'click'
@@ -251,7 +273,6 @@ export default function Lab() {
           <button aria-pressed={pickup === 'click'} onClick={() => mode('click')}>
             <MousePointerClick /> Pick &amp; place
           </button>
-          <i />
           <button
             title="Toggle wind"
             aria-pressed={wind > 0}
@@ -283,50 +304,50 @@ export default function Lab() {
         {t.debug === 10 && <output>{timing}</output>}
       </div>
       <div className="cal">
-        <header>
-          <h2>Paper lab</h2>
-          <a href="?playground">
-            <ArrowLeft size={14} /> Board
-          </a>
-        </header>
-        <nav>
+        <h2>Paper settings</h2>
+        <nav aria-label="Sheet count" className="sheet-count">
           {[1, 10, 50, 100].map((i) => (
             <a key={i} aria-current={i === count ? 'page' : undefined} href={'?lab&count=' + i}>
               {i} {i === 1 ? 'sheet' : 'sheets'}
             </a>
           ))}
         </nav>
-        <div className="stock" aria-label="Shape">
+        <h3>Shape</h3>
+        <div className="stock" role="group" aria-label="Shape">
           {(['Square', 'Wide', 'Flag', 'Bookmark', 'Mini', 'Divider'] as const).map((f) => (
             <button key={f} aria-pressed={format === f} onClick={() => arrange(f)}>
               {f}
             </button>
           ))}
         </div>
-        <div className="stock" aria-label="Material">
+        <h3>Material</h3>
+        <div className="stock" role="group" aria-label="Material">
           {(Object.keys(stock) as Note['material'][]).map((m) => (
             <button key={m} aria-pressed={material === m} onClick={() => setMaterial(m)}>
               {m}
             </button>
           ))}
         </div>
-        <select
-          aria-label="View"
-          value={t.debug}
-          onChange={(e) => {
-            const debug = +e.target.value
-            if (debug === 11) blow(0)
-            set({ ...t, debug, occlusion: debug === 11 ? 1 : t.occlusion })
-          }}
-        >
-          {modes.map((m, i) =>
-            i === 11 && count > 1 ? null : (
-              <option value={i} key={m}>
-                {m}
-              </option>
-            ),
-          )}
-        </select>
+        <label className="view-mode">
+          View
+          <select
+            aria-label="View"
+            value={t.debug}
+            onChange={(e) => {
+              const debug = +e.target.value
+              if (debug === 11) blow(0)
+              set({ ...t, debug, occlusion: debug === 11 ? 1 : t.occlusion })
+            }}
+          >
+            {modes.map((m, i) =>
+              i === 11 && count > 1 ? null : (
+                <option value={i} key={m}>
+                  {m}
+                </option>
+              ),
+            )}
+          </select>
+        </label>
         {count === 1 && (
           <>
             <label className="bake">
@@ -383,14 +404,6 @@ export default function Lab() {
             </label>
           </Fragment>
         ))}
-        <a
-          className="download"
-          download="paper.json"
-          href={'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(preset, null, 2))}
-        >
-          <Download size={15} /> Save paper settings
-        </a>
-        <button onClick={() => location.reload()}>Restore defaults</button>
       </div>
     </div>
   )

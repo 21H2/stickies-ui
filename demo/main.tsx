@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client'
-import '@fontsource-variable/dm-sans/index.css'
+import '@fontsource-variable/archivo/standard.css'
 import '../src/style.css'
 
 const params = new URLSearchParams(location.search)

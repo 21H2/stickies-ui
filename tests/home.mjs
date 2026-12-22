@@ -94,7 +94,7 @@ try {
   await page.getByRole('link', { name: 'Stickies home' }).click()
   await page.getByRole('link', { name: 'Paper lab', exact: true }).click()
   await page.waitForSelector('.cal')
-  await page.getByRole('link', { name: 'Board' }).click()
+  await page.getByRole('link', { name: 'Playground', exact: true }).click()
   await page.waitForSelector('.app .sk-rendered')
   assert.deepEqual(errors, [])
   console.log('Home layouts, drag, reset, checklist, storage isolation and navigation OK')

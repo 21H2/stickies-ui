@@ -1,17 +1,15 @@
 .lab {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 310px;
-  height: 100dvh;
-  overflow: hidden;
-  font:
-    500 13px/1.4 'DM Sans Variable',
-    system-ui,
-    sans-serif;
-  color: #242420;
+  grid-template-columns: minmax(0, 1fr) var(--side);
+  grid-template-rows: var(--header) minmax(0, 1fr);
+}
+.lab .workspace-header {
+  grid-column: 1 / -1;
 }
 .testbed {
   overflow: hidden;
-  background: #efeee9;
+  isolation: isolate;
+  background: var(--bg);
   display: grid;
   place-items: center;
   position: relative;
@@ -20,258 +18,161 @@
 }
 .specimen {
   position: relative;
+  margin-bottom: 26px;
 }
 .cal {
-  padding: 20px;
   overflow: auto;
-  background: white;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  padding: 18px var(--pad) 36px;
+  font-size: 13px;
+}
+.cal h2 {
+  margin-bottom: 18px;
+}
+.cal h3 {
+  margin: 24px 0 10px;
+}
+.sheet-count {
+  display: flex;
+  gap: 3px;
+}
+.sheet-count a {
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.stock {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+.stock button {
+  min-height: 35px;
+  font-size: 12px;
 }
 .cal label {
   display: block;
-  margin: 12px 0;
+  margin: 10px 0;
 }
-.cal select,
-.cal button {
-  width: 100%;
-  padding: 9px;
-  border-radius: 8px;
-  margin-top: 14px;
-  background: #efeee9;
+.cal .view-mode {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 22px 0 12px;
+  font-size: 14px;
+  font-weight: 510;
+}
+.view-mode select {
+  width: 70%;
+  font-size: 13px;
+  font-weight: 400;
+  padding: 0 10px;
+  height: 36px;
+  background: var(--soft);
   border: none;
+  border-radius: 4px;
+  cursor: pointer;
 }
-.cal .readout {
-  font-variant-numeric: tabular-nums;
-  float: right;
+.cal .bake {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  cursor: pointer;
 }
-.cal input[type='range'] {
-  width: 100%;
-  margin: 7px 0;
-  accent-color: #32302d;
-}
-.testbed > output {
-  position: absolute;
-  bottom: 20px;
-  left: 20px;
-  padding: 8px;
-  border-radius: 6px;
-  background: #252525;
-  color: white;
-}
-.reference {
-  margin: 14px 0;
-  padding: 11px;
-  border: 1px solid #deddd5;
-  border-radius: 8px;
-  line-height: 1.5;
+.cal input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--text);
 }
 .reference summary {
   cursor: pointer;
-  font-weight: 600;
+  padding: 6px 0;
 }
 .reference input {
   width: 100%;
   font-size: 12px;
 }
 .reference p {
-  color: #58584e;
   font-size: 12px;
-}
-.cal .bake {
-  font-size: 12px;
-  color: #57594e;
-}
-@media (max-width: 620px) {
-  .lab {
-    grid-template-columns: 100%;
-    grid-template-rows: 48dvh 52dvh;
-  }
-  .cal {
-    padding: 14px 20px;
-  }
-}
-.cal {
-  border-left: 1px solid #e3e3df;
-  scrollbar-width: thin;
-}
-.cal header,
-.cal nav,
-.cal a {
-  display: flex;
-  align-items: center;
-}
-.cal header {
-  height: auto;
-  padding: 0;
-  justify-content: space-between;
-  margin-bottom: 14px;
-}
-.cal h2 {
-  margin: 0;
-  font-size: 22px;
-  letter-spacing: -0.8px;
-}
-.cal a {
-  color: inherit;
-  justify-content: center;
-  gap: 5px;
-  text-decoration: none;
-  margin: 0;
-  font-weight: 600;
-  font-size: 12px;
-}
-.cal a:hover {
-  text-decoration: underline;
-}
-.cal nav {
-  margin: 0;
-  gap: 0;
-  justify-content: space-between;
-  background: #f3f3f1;
-  padding: 3px;
-  border-radius: 9px;
-}
-.cal nav a {
-  padding: 7px 5px;
-  font-size: 11px;
-  flex: 1;
-  white-space: nowrap;
-}
-.cal nav a[aria-current] {
-  background: #fff;
-  box-shadow: 0 1px 3px #30270022;
-  border-radius: 6px;
-}
-.cal .stock {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 5px;
-  margin-top: 16px;
-}
-.cal .stock button {
-  font-size: 12px;
-  border: 1px solid #dfdfdc;
-  padding: 7px 4px;
-  margin: 0;
-  background: white;
-}
-.cal .stock button[aria-pressed='true'] {
-  border-color: #242424;
-  background: #ffea8e;
-}
-.cal h3 {
-  margin: 20px 0 10px;
-  font-size: 15px;
-  letter-spacing: -0.3px;
-  border-top: 1px solid #e7e7e3;
-  padding-top: 15px;
 }
 .cal .readout {
-  color: #675f50;
-}
-.cal .download {
-  padding: 11px;
-  background: #262626;
-  color: white;
-  border-radius: 8px;
-  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  float: right;
 }
 .cal input[type='range'] {
-  cursor: pointer;
+  display: block;
+  margin-bottom: 0;
 }
-.cal input[type='checkbox'] {
-  vertical-align: middle;
-  accent-color: #222;
-}
-
-.testbed {
-  isolation: isolate;
-  background-color: #f6f5ef;
-  background-image: radial-gradient(#dcdad2 0.8px, transparent 1px);
-  background-size: 20px 20px;
-}
-.specimen {
-  margin-bottom: 22px;
+.testbed > output {
+  position: absolute;
+  top: 52px;
+  left: 18px;
+  font-size: 12px;
+  padding: 6px;
+  background: var(--paper-ui);
+  pointer-events: none;
 }
 .lab-guide {
   position: absolute;
-  top: 23px;
+  top: 22px;
   text-align: center;
+  font-size: 13px;
   pointer-events: none;
-  color: #605e54;
-  letter-spacing: -0.1px;
+  color: var(--muted);
 }
-.lab-guide span {
+.lab-guide span,
+.testbed:has(.sk-held, .sk-turning) .ready,
+.testbed:has(.sk-held, .sk-turning) .stick {
   display: none;
 }
-.lab-guide .ready {
-  display: block;
-}
-.testbed:has(.sk-held) .ready,
-.testbed:has(.sk-turning) .ready {
-  display: none;
-}
+.lab-guide .ready,
 .testbed:has(.sk-held) .carrying,
 .testbed:has(.sk-turning) .peeling {
   display: block;
 }
 .lab-tools {
   position: absolute;
-  bottom: 21px;
+  bottom: 22px;
   display: flex;
   gap: 4px;
   align-items: center;
-  padding: 5px;
-  background: #fff;
-  border: 1px solid #e2e0d9;
-  border-radius: 15px;
-  box-shadow:
-    0 4px 18px #3c321113,
-    0 1px 2px #3c321109;
+  padding: 6px;
+  background: var(--paper-ui);
+  border-radius: 7px;
+  box-shadow: var(--panel-shadow);
   font-size: 13px;
 }
 .lab-tools button {
-  height: 36px;
+  height: 40px;
+  min-width: 40px;
   gap: 7px;
   white-space: nowrap;
   padding: 0 11px;
-  border-radius: 10px;
-  font-weight: 600;
-  transition: background-color 0.15s;
+  border-radius: 5px;
 }
 .lab-tools svg {
   width: 17px;
   height: 17px;
-  stroke-width: 1.85;
+  stroke-width: 1.8;
 }
 .lab-tools button:hover {
-  background: #f1f1ee;
+  background: var(--hover);
 }
-.lab-tools button[aria-pressed='true'] {
-  background: #ffdf57;
-}
-.lab-tools i {
-  height: 20px;
-  width: 1px;
-  background: #e4e3df;
-  margin: 0 2px;
+.lab-tools button[aria-pressed='true'],
+.lab-tools .stick {
+  background: var(--text);
+  color: var(--paper-ui);
 }
 .lab-tools .stick {
   position: absolute;
   bottom: calc(100% + 8px);
   right: 0;
-  background: #282822;
-  color: white;
-}
-.lab-tools .stick:hover {
-  background: #494844;
-}
-.testbed:has(.sk-held, .sk-turning) .stick {
-  display: none;
-}
-.testbed > output {
-  bottom: auto;
-  left: 10px;
-  top: 64px;
 }
 .testbed[data-pickup='click'] .sk-note:not(.sk-held) {
   cursor: pointer;
@@ -288,21 +189,53 @@
     display: none;
   }
 }
-@media (max-width: 800px) {
+@media (max-width: 720px) {
+  .lab {
+    grid-template-columns: 100%;
+    grid-template-rows: var(--header) minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .cal {
+    padding-top: 16px;
+  }
+  .cal h2 {
+    margin-bottom: 12px;
+  }
+  .cal h3 {
+    margin-top: 18px;
+  }
+}
+@container lab-stage (max-width: 440px) {
   .lab-tools {
-    bottom: 9px;
+    gap: 2px;
+    padding: 4px;
     font-size: 12px;
-    gap: 1px;
   }
   .lab-tools button {
-    gap: 4px;
     padding: 0 7px;
+    gap: 4px;
   }
   .lab-guide {
-    top: 9px;
     font-size: 12px;
+    padding-inline: 10px;
+  }
+}
+.testbed {
+  container-name: lab-stage;
+  container-type: inline-size;
+}
+@container lab-stage (max-width: 620px) {
+  .lab-tools {
+    bottom: 10px;
+  }
+  .lab-guide {
+    top: 10px;
   }
   .specimen {
-    margin-bottom: 31px;
+    margin-bottom: 36px;
+  }
+}
+@container lab-stage (max-width: 355px) {
+  .lab-tools button[aria-pressed] svg {
+    display: none;
   }
 }
