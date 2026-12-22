@@ -1,9 +1,11 @@
 .home {
   color: #171717;
   background: #fff;
-  font:
-    400 15px/1.55 'Archivo Variable',
-    sans-serif;
+  /* Keep percentage widths out of the font shorthand after minification. */
+  font-family: 'Archivo Variable', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
   font-stretch: 108%;
   overflow: clip;
   padding: 0 5.6vw;
