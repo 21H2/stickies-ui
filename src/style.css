@@ -1,0 +1,506 @@
+@import '@fontsource/caveat/latin-600.css';
+@import '@fontsource/kalam/latin-400.css';
+@import '@fontsource/permanent-marker/latin-400.css';
+.sk-note,
+.sk-note * {
+  box-sizing: border-box;
+}
+.sk-note {
+  position: absolute;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  outline: none;
+  isolation: isolate;
+  color: #222;
+  -webkit-tap-highlight-color: transparent;
+}
+.sk-note:focus-visible {
+  outline: 2px dashed #5578c2;
+  outline-offset: 9px;
+}
+.sk-sheet,
+.sk-page,
+.sk-surface,
+.sk-shadow,
+.sk-edge,
+.sk-draw,
+.sk-content,
+.sk-mask,
+.sk-glue,
+.sk-face {
+  position: absolute;
+  inset: 0;
+}
+.sk-sheet {
+  transform-origin: 50% 6%;
+  pointer-events: none;
+}
+.sk-mask,
+.sk-surface,
+.sk-edge {
+  clip-path: var(--shape);
+}
+.sk-shadow {
+  pointer-events: none;
+  transform-origin: center top;
+  transform: translate(1px, calc(3px + var(--lift, 0) * 0.08px)) scaleY(calc(var(--bottom, 1) + 0.018));
+  filter: blur(calc(6px + var(--lift, 0) * 0.065px));
+  opacity: 0.52;
+}
+.sk-shadow:before,
+.sk-shadow:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0002, #301e13a8);
+  clip-path: var(--shape);
+}
+.sk-shadow:after {
+  transform: scaleY(1.025);
+  background: linear-gradient(transparent 67%, #20100885);
+}
+.sk-page {
+  transition: transform 0.28s ease;
+}
+.sk-shadow-on .sk-page {
+  filter: drop-shadow(0px 1.5px 1.3px #26170b2d);
+}
+.sk-edge {
+  background: color-mix(in srgb, var(--paper), #745536 27%);
+  transform: translateY(1.7px);
+}
+.sk-surface {
+  background-color: var(--paper);
+}
+.sk-depth .sk-surface {
+  background-image:
+    linear-gradient(172deg, #fff2 0%, transparent 31%, #fff2 88%, #ffffffe0 114%),
+    linear-gradient(to bottom, #4d380610, transparent 28%, #92540005 75%, #4133040c 98%, #fff2);
+  box-shadow:
+    inset 0 1px #ffffff5c,
+    inset 0 -1px #583e0014;
+}
+.sk-surface:before,
+.sk-tape:before {
+  position: absolute;
+  content: '';
+  inset: 0;
+  background-image: var(--grain);
+  opacity: 0.085;
+  mix-blend-mode: soft-light;
+}
+.sk-surface:after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background-image: var(--grain);
+  opacity: 0.043;
+  mix-blend-mode: multiply;
+}
+.sk-Recycled .sk-surface:after,
+.sk-Kraft .sk-surface:after {
+  opacity: 0.19;
+  background-size: 280px;
+}
+.sk-Kraft .sk-surface {
+  background-color: color-mix(in srgb, var(--paper), #b47c46 54%);
+}
+.sk-Vellum .sk-surface {
+  opacity: 0.71;
+}
+.sk-Transparent .sk-surface {
+  opacity: 0.45;
+}
+.sk-Transparent .sk-edge,
+.sk-Vellum .sk-edge {
+  display: none;
+}
+.sk-Transparent .sk-shadow,
+.sk-Vellum .sk-shadow {
+  opacity: 0.14;
+}
+.sk-Glossy .sk-surface,
+.sk-Transparent .sk-surface {
+  background-image: linear-gradient(120deg, #fff2 20%, #fff8 34%, transparent 35%, transparent 65%, #fff5);
+}
+.sk-Glossy .sk-surface:after,
+.sk-Transparent .sk-surface:after {
+  display: none;
+}
+.sk-Lined {
+  background: linear-gradient(#36486924 1px, transparent 1px) 0 10px/100% 29px;
+}
+.sk-Grid {
+  background:
+    linear-gradient(#34445c1f 1px, transparent 1px), linear-gradient(90deg, #34445c1f 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.sk-Dots {
+  background: radial-gradient(#2225 1px, transparent 1.3px) 0 0/16px 16px;
+}
+.sk-glue {
+  background: linear-gradient(165deg, #6c5b2325, #ffffef63, #705c211f), var(--glue);
+  box-shadow: inset 0 -1px #846e342b;
+}
+.sk-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(#874c0008, #915b010b 95%, transparent);
+  mix-blend-mode: multiply;
+}
+.sk-imprint {
+  pointer-events: none;
+  position: absolute;
+  animation: sk-fade 4s forwards;
+}
+@keyframes sk-fade {
+  from {
+    opacity: 0.8;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.sk-curl {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  overflow: visible;
+  pointer-events: auto;
+  cursor: nwse-resize;
+}
+.sk-shadow-on .sk-curl {
+  filter: drop-shadow(-2px -2px 2.4px #35270c38);
+}
+.sk-pin,
+.sk-tape,
+.sk-clip {
+  display: block;
+  position: absolute;
+  pointer-events: none;
+}
+.sk-pin {
+  width: 32px;
+  height: 32px;
+  top: -10px;
+  left: calc(50% - 16px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 35%, #fc5442 30%, #e83124 53%, #ac180f 70%, #720b05);
+  box-shadow:
+    inset 1px 1px 1px #ffa595,
+    1px 2px 1px #5f100b;
+}
+.sk-pin:before {
+  content: '';
+  position: absolute;
+  width: 25px;
+  height: 24px;
+  top: -3px;
+  left: 1px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 30% 24%,
+    #fff9 0%,
+    #ff8676 10%,
+    #ff4b38 32%,
+    #e42415 61%,
+    #b50d04 82%
+  );
+  box-shadow:
+    inset 1px 1px 1px #ffffffab,
+    2px 4px 3px #780700ae,
+    2px 6px 1px #bc170e;
+}
+.sk-pin i {
+  position: absolute;
+  top: 1px;
+  left: 7px;
+  width: 6px;
+  height: 3px;
+  background: #fffc;
+  border-radius: 50%;
+  transform: rotate(-30deg);
+  filter: blur(0.8px);
+}
+.sk-shadow-on .sk-pin {
+  filter: drop-shadow(4px 6px 3px #48170172);
+}
+.sk-tape {
+  top: -16px;
+  width: 45%;
+  height: 37px;
+  left: 27%;
+  transform: rotate(-5deg);
+  background-size: 130px;
+  background-blend-mode: soft-light;
+  background-color: #efdfb9;
+  opacity: 0.75;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    98% 10%,
+    100% 19%,
+    98% 33%,
+    100% 38%,
+    99% 51%,
+    100% 58%,
+    98% 76%,
+    100% 88%,
+    99% 100%,
+    0 100%,
+    2% 88%,
+    0 78%,
+    1% 69%,
+    0 61%,
+    2% 48%,
+    0 40%,
+    2% 31%,
+    0 22%,
+    2% 9%
+  );
+  box-shadow: inset 0 -1px #af965d4d;
+}
+.sk-tape:before {
+  opacity: 0.66;
+}
+.sk-tape:after {
+  content: '';
+  inset: 0;
+  position: absolute;
+  background:
+    linear-gradient(5deg, #fff4 49%, #9c876033 51%, #fff4 55%),
+    repeating-linear-gradient(90deg, #fff1 0 1px, transparent 1px 3px);
+}
+.sk-clip {
+  width: 36px;
+  top: -14px;
+  left: 11%;
+  transform: rotate(11deg);
+}
+.sk-shadow-on .sk-clip {
+  filter: drop-shadow(1px 2px 1.2px #291c135e);
+}
+.sk-block {
+  position: absolute;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.14;
+  pointer-events: auto;
+}
+.sk-block textarea {
+  display: block;
+  width: 100%;
+  font: inherit;
+  line-height: inherit;
+  border: 0;
+  outline: 1px dashed #25252560;
+  color: inherit;
+  padding: 0;
+  resize: none;
+  background: #ffffff20;
+  text-align: inherit;
+  user-select: text;
+  field-sizing: content;
+  min-height: 1.2em;
+}
+.sk-check {
+  position: absolute;
+  left: -1.08em;
+  top: 0.23em;
+  height: 0.7em;
+  width: 0.7em;
+  border: 1.8px solid currentColor;
+  background: none;
+  border-radius: 18% 12% 15% 9%;
+  color: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  transform: rotate(-3deg);
+  padding: 0;
+}
+.sk-check svg {
+  position: absolute;
+  top: -45%;
+  left: 3%;
+  width: 134%;
+  height: 150%;
+  overflow: visible;
+}
+.sk-done:after {
+  content: '';
+  position: absolute;
+  left: -3px;
+  right: 0;
+  top: 54%;
+  height: 1.9px;
+  background: currentColor;
+  transform: rotate(-3deg);
+  border-radius: 90%;
+}
+.sk-done {
+  position: relative;
+  opacity: 0.67;
+}
+.sk-photo {
+  position: absolute;
+  object-fit: contain;
+  pointer-events: auto;
+}
+.sk-draw {
+  pointer-events: none;
+  overflow: hidden;
+}
+.sk-note[data-tool='draw'],
+.sk-note[data-tool='eraser'] {
+  cursor: crosshair;
+}
+.sk-note[data-tool='text'],
+.sk-note[data-tool='list'] {
+  cursor: text;
+}
+.sk-held {
+  cursor: grabbing;
+}
+.sk-held.sk-shadow-on .sk-shadow {
+  transform: translate(5px, 19px);
+  filter: blur(16px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-page {
+    transition: none;
+  }
+}
+.sk-mesh {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+.sk-rendered .sk-mesh {
+  display: block;
+}
+.sk-rendered .sk-mask {
+  opacity: 0;
+}
+.sk-rendered .sk-edge {
+  display: none;
+}
+.sk-curl {
+  display: block;
+  height: 28px;
+  width: 28px;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+}
+.sk-falling .sk-shadow {
+  opacity: 0.15;
+  filter: blur(22px);
+}
+.sk-turning {
+  cursor: nwse-resize;
+}
+.sk-rendered .sk-shadow {
+  display: none;
+}
+.sk-rendered .sk-page {
+  filter: none;
+}
+.sk-note:not(.sk-rendered) .sk-curl {
+  display: none;
+}
+.sk-rendered.sk-held .sk-mesh {
+  cursor: grabbing;
+}
+.sk-note[data-rim],
+.sk-turning,
+.sk-turning * {
+  cursor: grabbing;
+}
+.sk-loose {
+  cursor: grab;
+}
+.sk-pressing {
+  cursor: pointer;
+}
+.sk-pressure {
+  position: absolute;
+  left: var(--press-x);
+  top: var(--press-y);
+  width: 62px;
+  height: 62px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #4a351320, transparent 94%);
+  box-shadow: inset 0 0 0 1.5px #fff9;
+  pointer-events: none;
+  z-index: 5;
+}
+.sk-rendered[data-edit] .sk-mask {
+  opacity: 1;
+}
+.sk-rendered[data-edit] .sk-mask > :not(.sk-content),
+.sk-rendered[data-edit] .sk-content > :not(.sk-block:has(textarea)) {
+  opacity: 0;
+}
+.sk-rendered[data-edit] .sk-mask {
+  overflow: visible;
+}
+.sk-rendered:not([data-edit]) .sk-block {
+  user-select: none;
+}
+
+.sk-note.sk-held {
+  z-index: 2147483646;
+  will-change: translate, rotate;
+}
+.sk-held .sk-sheet {
+  will-change: transform;
+}
+.sk-note.sk-held,
+.sk-note.sk-held * {
+  cursor: grabbing;
+}
+.sk-note[data-floating],
+.sk-note[data-floating] * {
+  cursor: crosshair;
+}
+.sk-grip {
+  position: absolute;
+  left: var(--press-x);
+  top: var(--press-y);
+  translate: -50% -50%;
+  width: var(--grip-size);
+  aspect-ratio: 1;
+  border: 2px solid #ffffffed;
+  border-radius: 50%;
+  z-index: 6;
+  background: #31261129;
+  box-shadow:
+    0 1px 4px #271c1244,
+    0 0 0 1px #271c1221;
+  pointer-events: none;
+}
+.sk-held[data-rotation]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1.5px dashed #6a604e80;
+  background: #8e866b0d;
+  border-radius: 3px;
+  pointer-events: none;
+}
+.sk-note[data-rim]:not(.sk-held) {
+  cursor: alias;
+}
+.sk-note.sk-held:focus-visible {
+  outline: none;
+}
+.sk-note[data-pickup='click']:not(.sk-held) {
+  cursor: pointer;
+}

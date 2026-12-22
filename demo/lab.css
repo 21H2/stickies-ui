@@ -1,0 +1,308 @@
+.lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  height: 100dvh;
+  overflow: hidden;
+  font:
+    500 13px/1.4 'DM Sans Variable',
+    system-ui,
+    sans-serif;
+  color: #242420;
+}
+.testbed {
+  overflow: hidden;
+  background: #efeee9;
+  display: grid;
+  place-items: center;
+  position: relative;
+  grid-template-columns: 100%;
+  grid-template-rows: 100%;
+}
+.specimen {
+  position: relative;
+}
+.cal {
+  padding: 20px;
+  overflow: auto;
+  background: white;
+}
+.cal label {
+  display: block;
+  margin: 12px 0;
+}
+.cal select,
+.cal button {
+  width: 100%;
+  padding: 9px;
+  border-radius: 8px;
+  margin-top: 14px;
+  background: #efeee9;
+  border: none;
+}
+.cal .readout {
+  font-variant-numeric: tabular-nums;
+  float: right;
+}
+.cal input[type='range'] {
+  width: 100%;
+  margin: 7px 0;
+  accent-color: #32302d;
+}
+.testbed > output {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  padding: 8px;
+  border-radius: 6px;
+  background: #252525;
+  color: white;
+}
+.reference {
+  margin: 14px 0;
+  padding: 11px;
+  border: 1px solid #deddd5;
+  border-radius: 8px;
+  line-height: 1.5;
+}
+.reference summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.reference input {
+  width: 100%;
+  font-size: 12px;
+}
+.reference p {
+  color: #58584e;
+  font-size: 12px;
+}
+.cal .bake {
+  font-size: 12px;
+  color: #57594e;
+}
+@media (max-width: 620px) {
+  .lab {
+    grid-template-columns: 100%;
+    grid-template-rows: 48dvh 52dvh;
+  }
+  .cal {
+    padding: 14px 20px;
+  }
+}
+.cal {
+  border-left: 1px solid #e3e3df;
+  scrollbar-width: thin;
+}
+.cal header,
+.cal nav,
+.cal a {
+  display: flex;
+  align-items: center;
+}
+.cal header {
+  height: auto;
+  padding: 0;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.cal h2 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.8px;
+}
+.cal a {
+  color: inherit;
+  justify-content: center;
+  gap: 5px;
+  text-decoration: none;
+  margin: 0;
+  font-weight: 600;
+  font-size: 12px;
+}
+.cal a:hover {
+  text-decoration: underline;
+}
+.cal nav {
+  margin: 0;
+  gap: 0;
+  justify-content: space-between;
+  background: #f3f3f1;
+  padding: 3px;
+  border-radius: 9px;
+}
+.cal nav a {
+  padding: 7px 5px;
+  font-size: 11px;
+  flex: 1;
+  white-space: nowrap;
+}
+.cal nav a[aria-current] {
+  background: #fff;
+  box-shadow: 0 1px 3px #30270022;
+  border-radius: 6px;
+}
+.cal .stock {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-top: 16px;
+}
+.cal .stock button {
+  font-size: 12px;
+  border: 1px solid #dfdfdc;
+  padding: 7px 4px;
+  margin: 0;
+  background: white;
+}
+.cal .stock button[aria-pressed='true'] {
+  border-color: #242424;
+  background: #ffea8e;
+}
+.cal h3 {
+  margin: 20px 0 10px;
+  font-size: 15px;
+  letter-spacing: -0.3px;
+  border-top: 1px solid #e7e7e3;
+  padding-top: 15px;
+}
+.cal .readout {
+  color: #675f50;
+}
+.cal .download {
+  padding: 11px;
+  background: #262626;
+  color: white;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.cal input[type='range'] {
+  cursor: pointer;
+}
+.cal input[type='checkbox'] {
+  vertical-align: middle;
+  accent-color: #222;
+}
+
+.testbed {
+  isolation: isolate;
+  background-color: #f6f5ef;
+  background-image: radial-gradient(#dcdad2 0.8px, transparent 1px);
+  background-size: 20px 20px;
+}
+.specimen {
+  margin-bottom: 22px;
+}
+.lab-guide {
+  position: absolute;
+  top: 23px;
+  text-align: center;
+  pointer-events: none;
+  color: #605e54;
+  letter-spacing: -0.1px;
+}
+.lab-guide span {
+  display: none;
+}
+.lab-guide .ready {
+  display: block;
+}
+.testbed:has(.sk-held) .ready,
+.testbed:has(.sk-turning) .ready {
+  display: none;
+}
+.testbed:has(.sk-held) .carrying,
+.testbed:has(.sk-turning) .peeling {
+  display: block;
+}
+.lab-tools {
+  position: absolute;
+  bottom: 21px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 5px;
+  background: #fff;
+  border: 1px solid #e2e0d9;
+  border-radius: 15px;
+  box-shadow:
+    0 4px 18px #3c321113,
+    0 1px 2px #3c321109;
+  font-size: 13px;
+}
+.lab-tools button {
+  height: 36px;
+  gap: 7px;
+  white-space: nowrap;
+  padding: 0 11px;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: background-color 0.15s;
+}
+.lab-tools svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.85;
+}
+.lab-tools button:hover {
+  background: #f1f1ee;
+}
+.lab-tools button[aria-pressed='true'] {
+  background: #ffdf57;
+}
+.lab-tools i {
+  height: 20px;
+  width: 1px;
+  background: #e4e3df;
+  margin: 0 2px;
+}
+.lab-tools .stick {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  background: #282822;
+  color: white;
+}
+.lab-tools .stick:hover {
+  background: #494844;
+}
+.testbed:has(.sk-held, .sk-turning) .stick {
+  display: none;
+}
+.testbed > output {
+  bottom: auto;
+  left: 10px;
+  top: 64px;
+}
+.testbed[data-pickup='click'] .sk-note:not(.sk-held) {
+  cursor: pointer;
+}
+@media (pointer: coarse) {
+  .lab-guide .ready,
+  .testbed:has(.sk-held) .carrying {
+    display: none;
+  }
+  .lab-guide .touch-guide {
+    display: block;
+  }
+  .testbed:has(.sk-turning) .touch-guide {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  .lab-tools {
+    bottom: 9px;
+    font-size: 12px;
+    gap: 1px;
+  }
+  .lab-tools button {
+    gap: 4px;
+    padding: 0 7px;
+  }
+  .lab-guide {
+    top: 9px;
+    font-size: 12px;
+  }
+  .specimen {
+    margin-bottom: 31px;
+  }
+}

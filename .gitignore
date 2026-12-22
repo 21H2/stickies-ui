@@ -1,0 +1,10 @@
+node_modules/
+site/
+dist/
+*.tgz
+.DS_Store
+
+.vercel/
+.env*
+.npmrc
+verification/

@@ -1,0 +1,63 @@
+{
+  "name": "stickies-ui",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Editable paper notes, materials and interactive adhesion for React",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && npm run library",
+    "library": "vite build --config vite.lib.ts && tsc -p tsconfig.lib.json",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test:browser": "node tests/playground.mjs",
+    "prepack": "npm run library",
+    "test:material": "node tests/peel.mjs && node tests/visibility.mjs && node tests/calibration.mjs",
+    "test:interaction": "node tests/carry.mjs && node tests/release.mjs"
+  },
+  "files": [
+    "dist",
+    "licenses"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/kalam": "^5.3.1",
+    "@fontsource/permanent-marker": "^5.3.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "lucide-react": "^1.95.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  },
+  "types": "./dist/index.d.ts",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/21H2/stickies-ui.git"
+  },
+  "homepage": "https://github.com/21H2/stickies-ui#readme",
+  "bugs": {
+    "url": "https://github.com/21H2/stickies-ui/issues"
+  }
+}
