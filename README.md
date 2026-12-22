@@ -10,11 +10,13 @@ Created by [Umesh Kumar Sharma](https://www.umesh.lol/).
 npm install stickies-ui
 ```
 
-[![Stickies UI playground with five handwritten notes, a checklist and drawings](https://raw.githubusercontent.com/21H2/stickies-ui/main/screenshots/playground.png)](https://stickies.umesh.lol/playground)
+[![A yellow note peels from its top left corner, lands on a green note, then slides back into place](https://raw.githubusercontent.com/21H2/stickies-ui/main/screenshots/peel-and-place.gif)](https://stickies.umesh.lol/playground)
 
 ## Run the playground
 
 Use Node 24 or later. Run `npm ci` and `npm run dev`. The [homepage](https://stickies.umesh.lol/) has live examples you can rearrange without affecting saved notes. Open [Playground](https://stickies.umesh.lol/playground) to work on your board or [Paper lab](https://stickies.umesh.lol/lab) to tune materials. The playground saves the board in local storage. Uploaded images are resized locally and saved with the notes. Export the board as JSON from **More** if you need a snapshot.
+
+[![Stickies UI playground with five handwritten notes, a checklist and drawings](https://raw.githubusercontent.com/21H2/stickies-ui/main/screenshots/playground.png)](https://stickies.umesh.lol/playground)
 
 - Click a note to select it. Drag the body to reposition it. Double-click to write or edit. Pull any edge or corner to peel. Release partway to keep the remaining glue attached. Hold or rub the strip to bond it again. Space presses a focused note down.
 - Use **P** for Pick & place, **V** to select, **H** to pan, **N** for a new note, **D** to draw, **L** to add a task and **T** to type or move an image. Press Enter in a checklist to add another task. Escape finishes editing. Undo and redo use the usual keyboard shortcuts.
@@ -59,7 +61,7 @@ Stickies UI requires React and React DOM 18 or later. Try the [interactive Stick
 
 [![StickyNote documentation with a blue note preview, shape and paper selectors, and a curl slider](https://raw.githubusercontent.com/21H2/stickies-ui/main/screenshots/docs.png)](https://stickies.umesh.lol/docs/sticky-note)
 
-To build from source, run `npm run build` to produce the ESM library, types and bundled CSS in `dist/` and the static site in `site/`. Run `npm pack` to build a local tarball and install the resulting file in a React project with `npm install /path/to/stickies-ui-1.0.2.tgz`.
+To build from source, run `npm run build` to produce the ESM library, types and bundled CSS in `dist/` and the static site in `site/`. Run `npm pack` to build a local tarball and install the resulting file in a React project with `npm install /path/to/stickies-ui-1.0.3.tgz`.
 
 ```tsx
 import { useRef, useState } from 'react'
