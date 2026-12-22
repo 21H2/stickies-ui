@@ -1,9 +1,10 @@
-import { forwardRef, useLayoutEffect, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import { forwardRef, useContext, useLayoutEffect, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import type { CSSProperties, PointerEvent } from 'react'
 import { createNote, createText, formats } from './model'
 import type { Note, Tool, Typeface, Block } from './model'
 import { schedule, unschedule, watch } from './scheduler'
 import { carry } from './carry'
+import { FoldPose } from './pose'
 import { grasp, stepGrasp } from './grasp'
 import type { Grasp } from './grasp'
 import { surface } from './sheet'
@@ -200,6 +201,13 @@ export const StickyNote = forwardRef<StickyNoteHandle, StickyNoteProps>(function
       handle.style.top = v - 13 + 'px'
     }
   }
+  const pose = useContext(FoldPose)
+  const previousPose = useRef(pose)
+  useLayoutEffect(() => {
+    if (pose) manual.current = pose
+    else if (previousPose.current && !gesture.current) relax()
+    previousPose.current = pose
+  }, [pose])
   const redraw = useRef(draw)
   redraw.current = draw
   useLayoutEffect(() => {
@@ -209,6 +217,7 @@ export const StickyNote = forwardRef<StickyNoteHandle, StickyNoteProps>(function
     n,
     editing,
     resources,
+    pose,
     held,
     className,
     turning,

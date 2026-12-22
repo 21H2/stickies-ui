@@ -258,3 +258,22 @@
     font-size: 15px;
   }
 }
+
+.examples .demonstration {
+  z-index: 1;
+}
+.demonstration.corner .sk-curl::after,
+.demonstration.body::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: 15px;
+  height: 15px;
+  background: #171717;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px #0004, 0 0 0 6px #0001;
+  pointer-events: none;
+}

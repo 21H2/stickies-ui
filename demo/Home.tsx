@@ -1,7 +1,10 @@
-import { useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Copy, Check } from 'lucide-react'
 import { StickyNote, stack, createText } from '../src'
 import { samples } from './samples'
+import type { Item } from './samples'
+import { useHomeMotion } from './homeMotion'
+import { FoldPose } from '../src/pose'
 import { author, portfolio } from './docs/pages'
 import './home.css'
 
@@ -22,7 +25,8 @@ function examples() {
 function Collection() {
   const stage = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(0)
-  const [notes, setNotes] = useState(examples)
+  const [initial] = useState(examples)
+  const [notes, setNotes] = useState(initial)
   const [changed, setChanged] = useState(false)
   const [generation, setGeneration] = useState(0)
   useLayoutEffect(() => {
@@ -32,6 +36,15 @@ function Collection() {
     setWidth(node.clientWidth)
     return () => observer.disconnect()
   }, [])
+  const takeOver = useCallback((note: Item) => {
+    setNotes((prev) => [...prev.filter((n) => n.id !== note.id), note])
+    setChanged(true)
+  }, [])
+  const preview = useHomeMotion(
+    stage,
+    initial.find((note) => note.id === 'flower')!,
+    takeOver,
+  )
   const zoom = width / 670
   const support = useMemo(() => stack(notes), [notes])
   function activate(id: string) {
@@ -41,7 +54,7 @@ function Collection() {
     })
   }
   function reset() {
-    setNotes(examples())
+    setNotes(initial)
     setGeneration((g) => g + 1)
     setChanged(false)
   }
@@ -49,19 +62,24 @@ function Collection() {
     <div className="examples" ref={stage} aria-label="Interactive notes">
       <div className="papers" style={{ transform: `scale(${zoom})` }}>
         {width > 0 &&
-          notes.map((item, index) => (
-            <StickyNote
-              key={generation + item.id}
-              value={item}
-              zoom={zoom}
-              support={support[index]}
-              onActivate={() => activate(item.id)}
-              onChange={(next) => {
-                setChanged(true)
-                setNotes((prev) => prev.map((n) => (n.id === item.id ? { ...next, id: item.id } : n)))
-              }}
-            />
-          ))}
+          notes.map((item, index) => {
+            const demo = preview?.note.id === item.id ? preview : null
+            return (
+              <FoldPose.Provider key={generation + item.id} value={demo?.fold ?? null}>
+                <StickyNote
+                  value={demo?.note ?? item}
+                  className={demo ? 'demonstration ' + (demo.grip ?? '') : ''}
+                  zoom={zoom}
+                  support={support[index]}
+                  onActivate={() => activate(item.id)}
+                  onChange={(next) => {
+                    setChanged(true)
+                    setNotes((prev) => prev.map((n) => (n.id === item.id ? { ...next, id: item.id } : n)))
+                  }}
+                />
+              </FoldPose.Provider>
+            )
+          })}
       </div>
       {changed && (
         <button type="button" className="reset" onClick={reset}>
