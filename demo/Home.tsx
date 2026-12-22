@@ -1,7 +1,8 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Copy, Check, ArrowUpRight } from 'lucide-react'
+import { Copy, Check } from 'lucide-react'
 import { StickyNote, stack, createText } from '../src'
 import { samples } from './samples'
+import '@fontsource-variable/archivo/standard.css'
 import './home.css'
 
 const grid: Record<string, number[]> = {
@@ -12,7 +13,19 @@ const grid: Record<string, number[]> = {
   drag: [107, 588],
 }
 function examples() {
-  return samples().map((note) => ({ ...note, x: grid[note.id][0], y: grid[note.id][1] }))
+  return samples().map((note) => {
+    const [x, y] = grid[note.id]
+    if (note.id === 'drag') {
+      return {
+        ...note,
+        x,
+        y,
+        strokes: [],
+        blocks: [createText('Drag me', { x: 0, y: 12, width: 205, size: 36, align: 'center' })],
+      }
+    }
+    return { ...note, x, y }
+  })
 }
 
 function Collection() {
@@ -138,14 +151,7 @@ function FeatureNote({ kind }: { kind: 'peel' | 'write' }) {
                 color: '#ffd3b2',
                 curl: 44,
                 seed: 75,
-                blocks: [createText('Peel here', { size: 52, y: 66, align: 'center' })],
-                strokes: [
-                  {
-                    d: 'M108 146 Q107 208 213 214 M191 193 Q197 204 216 214 L190 228',
-                    width: 3.8,
-                    color: '#332a22',
-                  },
-                ],
+                blocks: [createText('Peel a corner', { size: 44, y: 105, align: 'center' })],
               }
             : {
                 angle: 5,
@@ -182,10 +188,7 @@ export default function Home() {
   return (
     <main className="home" id="top">
       <nav aria-label="Main">
-        <a href={npm}>
-          stickies-ui <span>v1.0.0</span>
-          <ArrowUpRight />
-        </a>
+        <a href={npm}>stickies-ui</a>
         <a href="#features">Features</a>
         <a href="?playground">Playground</a>
         <a href="?lab">Paper lab</a>
@@ -194,11 +197,9 @@ export default function Home() {
       <section className="hero">
         <div className="intro">
           <h1>Stickies</h1>
-          <p>Sticky notes for React. Drag, peel, and edit them right on the page.</p>
+          <p>Interactive sticky notes for React. Drag a note, peel a corner, or double-click to write.</p>
           <CopyText />
-          <a href={github}>
-            View on GitHub <ArrowUpRight />
-          </a>
+          <a href={github}>View on GitHub</a>
         </div>
         <Collection />
       </section>
@@ -207,24 +208,20 @@ export default function Home() {
         <div>
           <h2>Peel and place</h2>
           <p>
-            Peel from any edge. Let go halfway and the paper holds its curl. Grab it again to keep peeling, or
+            Pull from any edge and let go halfway. The paper holds its curl until you pick it up again or
             press it flat.
           </p>
-          <a href="?lab">
-            Explore the paper lab <ArrowUpRight />
-          </a>
+          <a href="?lab">Explore the paper lab</a>
         </div>
       </section>
       <section className="feature">
         <div>
           <h2>Text and checklists</h2>
           <p>
-            Double-click a word to change it, or tick off a task. In the playground you can draw, add images,
-            and choose from six paper formats.
+            Edit a list or check off a task here. Open the playground to draw, add images, or try a different
+            paper size.
           </p>
-          <a href="?playground">
-            Open the playground <ArrowUpRight />
-          </a>
+          <a href="?playground">Open the playground</a>
         </div>
         <FeatureNote kind="write" />
       </section>
@@ -232,12 +229,10 @@ export default function Home() {
         <div>
           <h2>Use with React</h2>
           <p>
-            Install the package, import the stylesheet once, and place a note inside a positioned parent. Use
-            React 18 or later.
+            Install stickies-ui in a React 18 or later project. Import the stylesheet once and put each note
+            inside a positioned parent.
           </p>
-          <a href={github + '#use-the-package'}>
-            Read the docs <ArrowUpRight />
-          </a>
+          <a href={github + '#use-the-package'}>Read the docs</a>
         </div>
         <div>
           <pre>
@@ -247,16 +242,10 @@ export default function Home() {
         </div>
       </section>
       <footer>
-        <a href={npm}>
-          npm <ArrowUpRight />
-        </a>
-        <a href={github}>
-          GitHub <ArrowUpRight />
-        </a>
-        <a href={github + '/issues'}>
-          Issues <ArrowUpRight />
-        </a>
-        <a href="#top">Back to top ↑</a>
+        <a href={npm}>npm</a>
+        <a href={github}>GitHub</a>
+        <a href={github + '/issues'}>Issues</a>
+        <a href="#top">Back to top</a>
       </footer>
     </main>
   )

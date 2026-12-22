@@ -20,11 +20,26 @@ try {
   })
   await page.goto(process.env.HOME_URL || 'http://127.0.0.1:5173/')
   await page.waitForSelector('.sk-rendered')
+  await page.evaluate(() => document.fonts.ready)
+  assert.ok(
+    await page.evaluate(() =>
+      [...document.fonts].some(
+        (face) => face.family.includes('Archivo Variable') && face.status === 'loaded',
+      ),
+    ),
+    'The bundled Archivo font should load',
+  )
+  assert.equal(await page.locator('main a svg').count(), 0)
   assert.ok(
     await page.locator('h1,h2').evaluateAll((headings) =>
       headings.every((el) => {
         const style = getComputedStyle(el)
-        return style.fontStyle === 'normal' && style.fontFamily.includes('sans-serif')
+        return (
+          style.fontStyle === 'normal' &&
+          style.fontFamily.includes('Archivo Variable') &&
+          Number(style.fontWeight) < 500 &&
+          parseFloat(style.fontSize) <= (el.tagName === 'H1' ? 76 : 32)
+        )
       }),
     ),
   )
