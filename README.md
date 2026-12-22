@@ -6,6 +6,12 @@ Editable React notes with WebGL 2 rendering, a TypeScript sheet solver, and an o
 
 Created by [Umesh Kumar Sharma](https://www.umesh.lol/).
 
+```sh
+npm install stickies-ui
+```
+
+[![Stickies UI playground with five handwritten notes, a checklist and drawings](https://raw.githubusercontent.com/21H2/stickies-ui/main/screenshots/playground.png)](https://stickies.umesh.lol/playground)
+
 ## Run the playground
 
 Use Node 24 or later. Run `npm ci` and `npm run dev`. The [homepage](https://stickies.umesh.lol/) has live examples you can rearrange without affecting saved notes. Open [Playground](https://stickies.umesh.lol/playground) to work on your board or [Paper lab](https://stickies.umesh.lol/lab) to tune materials. The playground saves the board in local storage. Uploaded images are resized locally and saved with the notes. Export the board as JSON from **More** if you need a snapshot.
@@ -24,7 +30,9 @@ For click-to-place, select **Pick & place**. Click or tap a note once and click 
 
 ## Paper lab
 
-Open **Paper lab** or [launch the local lab](http://127.0.0.1:5173/?lab). The single-sheet scene has six stocks, diagnostic views and an optional ray-traced ambient occlusion bake. Try a large curl and switch between Beauty, Wireframe, Surface normals and Ambient visibility. Change the fiber angle, then turn up Wind to see the difference in bending. Multi-sheet scenes exercise the shared renderer.
+Open [Paper lab](https://stickies.umesh.lol/lab) or [launch the local lab](http://127.0.0.1:5173/lab). The single-sheet scene has six stocks, diagnostic views and an optional ray-traced ambient occlusion bake. Try a large curl and switch between Beauty, Wireframe, Surface normals and Ambient visibility. Change the fiber angle, then turn up Wind to see the difference in bending. Multi-sheet scenes exercise the shared renderer.
+
+[![Paper lab showing a curled yellow note and controls for material, wind and corner curl](https://raw.githubusercontent.com/21H2/stickies-ui/main/screenshots/paper-lab.png)](https://stickies.umesh.lol/lab)
 
 **Save paper settings** downloads JSON that can be passed to `createNote()`. For example, `createNote({material: 'Kraft', curl: 28, paper: {fiberAngle: 65, humidity: 0.48, occlusion: 1}})` rotates the grain and enables a resting visibility bake.
 
@@ -47,7 +55,11 @@ Use `compareImages(a, b)` with matching RGBA ImageData, or `fitPaper(reference, 
 
 ## Use the package
 
-Install with `npm install stickies-ui`. Run `npm run build` to produce the ESM library, types and bundled CSS in `dist/` and the static playground in `site/`. Run `npm pack` to build a local tarball. In a React project install the tarball with `npm install /path/to/stickies-ui-1.0.1.tgz`. The package requires React and React DOM 18 or later.
+Stickies UI requires React and React DOM 18 or later. Try the [interactive StickyNote example](https://stickies.umesh.lol/docs/sticky-note) to change the shape, paper and curl, then open Code to copy the example.
+
+[![StickyNote documentation with a blue note preview, shape and paper selectors, and a curl slider](https://raw.githubusercontent.com/21H2/stickies-ui/main/screenshots/docs.png)](https://stickies.umesh.lol/docs/sticky-note)
+
+To build from source, run `npm run build` to produce the ESM library, types and bundled CSS in `dist/` and the static site in `site/`. Run `npm pack` to build a local tarball and install the resulting file in a React project with `npm install /path/to/stickies-ui-1.0.2.tgz`.
 
 ```tsx
 import { useRef, useState } from 'react'
