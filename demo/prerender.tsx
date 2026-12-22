@@ -1,11 +1,29 @@
 import { renderToString } from 'react-dom/server'
 import Home from './Home'
 import Docs from './docs/Docs'
-import { pages, pathFor, host, author, portfolio, repo, registry } from './docs/pages'
+import {
+  pages,
+  pathFor,
+  host,
+  author,
+  portfolio,
+  repo,
+  registry,
+  docsTitle,
+  workspaceTitles,
+} from './docs/pages'
 import metadata from '../package.json'
 const { version } = metadata
 
 const person = { '@type': 'Person', name: author, url: portfolio }
+const website = {
+  '@type': 'WebSite',
+  '@id': host + '/#website',
+  url: host + '/',
+  name: 'Stickies UI',
+  alternateName: ['Stickies', 'stickies-ui'],
+  author: person,
+}
 const library = {
   '@type': 'SoftwareSourceCode',
   name: 'Stickies UI',
@@ -16,8 +34,9 @@ const library = {
   version,
   author: person,
   sameAs: registry,
-  softwareHelp: host + '/docs',
+  subjectOf: { '@type': 'TechArticle', url: host + '/docs' },
 }
+const imageAlt = 'Stickies UI for React with five interactive paper notes'
 const image = host + '/stickies-ui.png'
 const routes = [
   {
@@ -30,14 +49,14 @@ const routes = [
   },
   ...pages.map((page) => ({
     path: pathFor(page),
-    title: page.title + ' | Stickies UI Docs',
+    title: docsTitle(page),
     description: page.description,
     body: renderToString(<Docs page={page} />),
     style: 'demo/docs/Docs.tsx',
   })),
   {
     path: '/playground',
-    title: 'Playground | Stickies UI',
+    title: workspaceTitles.playground,
     description:
       'Customize React sticky notes, write checklists, draw and export JSX. Try different attachments, shapes, colors and paper textures.',
     body: '',
@@ -45,7 +64,7 @@ const routes = [
   },
   {
     path: '/lab',
-    title: 'Paper lab | Stickies UI',
+    title: workspaceTitles.lab,
     description:
       'Experiment with paper materials, adhesion, lighting and bending in an interactive React scene. Save the settings for your own notes.',
     body: '',
@@ -67,7 +86,7 @@ export function renderSite(template: string, manifest: Record<string, { css?: st
           author: person,
           image,
           about: library,
-          isPartOf: { '@type': 'WebSite', name: 'Stickies UI', url: host + '/' },
+          isPartOf: website,
         }
       : path === '/'
         ? { ...library, description, image }
@@ -88,6 +107,7 @@ export function renderSite(template: string, manifest: Record<string, { css?: st
       '@context': 'https://schema.org',
       '@graph': [
         data,
+        ...(path === '/' ? [website] : []),
         ...(crumbs.length > 1
           ? [
               {
@@ -107,6 +127,7 @@ export function renderSite(template: string, manifest: Record<string, { css?: st
       .join('\n')
     const head = `<title>${escape(title)}</title>
     <meta name="description" content="${escape(description)}">
+    <meta name="robots" content="max-image-preview:large">
     <meta name="author" content="${author}">
     <link rel="author" href="${portfolio}">
     <link rel="canonical" href="${url}">
@@ -116,13 +137,15 @@ export function renderSite(template: string, manifest: Record<string, { css?: st
     <meta property="og:title" content="${escape(title)}">
     <meta property="og:description" content="${escape(description)}">
     <meta property="og:image" content="${image}">
+    <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Stickies UI for React with five interactive paper notes">
+    <meta property="og:image:alt" content="${imageAlt}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="${escape(title)}">
     <meta name="twitter:description" content="${escape(description)}">
     <meta name="twitter:image" content="${image}">
+    <meta name="twitter:image:alt" content="${imageAlt}">
     <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>
     ${styles}`
     const content =

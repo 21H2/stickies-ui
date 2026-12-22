@@ -4,9 +4,15 @@ export const portfolio = 'https://www.umesh.lol/'
 export const repo = 'https://github.com/21H2/stickies-ui'
 export const registry = 'https://www.npmjs.com/package/stickies-ui'
 
+export const workspaceTitles = {
+  playground: 'React sticky note playground | Stickies UI',
+  lab: 'Paper lab – Sticky note materials and physics | Stickies UI',
+}
+
 export const pages = [
   {
     slug: '',
+    searchTitle: 'Getting started with React sticky notes',
     group: 'Start',
     title: 'Getting started',
     description: 'Install Stickies UI and add your first interactive sticky note to a React project.',
@@ -15,6 +21,7 @@ export const pages = [
   },
   {
     slug: 'interaction',
+    searchTitle: 'Dragging, peeling and placing notes',
     group: 'Start',
     title: 'Interaction',
     description: 'Move, rotate, peel and reattach notes with a mouse, keyboard or touch screen.',
@@ -23,6 +30,7 @@ export const pages = [
   },
   {
     slug: 'sticky-note',
+    searchTitle: 'StickyNote React component and props',
     group: 'Components',
     title: 'StickyNote',
     description:
@@ -32,6 +40,7 @@ export const pages = [
   },
   {
     slug: 'fastener',
+    searchTitle: 'Fastener – Pins, tape and paper clips',
     group: 'Components',
     title: 'Fastener',
     description:
@@ -102,5 +111,6 @@ export const pages = [
   },
 ]
 export type Page = (typeof pages)[number]
+export const docsTitle = (page: Page) => (page.searchTitle ?? page.title) + ' | Stickies UI Docs'
 export const pathFor = (page: Page) => '/docs' + (page.slug ? '/' + page.slug : '')
 export const groups = [...new Set(pages.map((p) => p.group))]

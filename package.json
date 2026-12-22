@@ -12,7 +12,8 @@
     "prepack": "npm run library",
     "test:material": "node tests/peel.mjs && node tests/visibility.mjs && node tests/calibration.mjs",
     "test:interaction": "node tests/carry.mjs && node tests/release.mjs",
-    "test:docs": "node tests/docs.mjs"
+    "test:docs": "node tests/docs.mjs",
+    "test:seo": "node tests/seo.mjs"
   },
   "files": [
     "dist",
