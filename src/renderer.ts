@@ -218,6 +218,7 @@ function renderer() {
       cache.edit !== node.dataset.edit ||
       cache.version !== version ||
       cache.density !== density ||
+      last.seed !== n.seed ||
       last.blocks !== n.blocks ||
       last.strokes !== n.strokes ||
       last.images !== n.images ||

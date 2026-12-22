@@ -17,7 +17,11 @@ try {
     await client.send('DOM.enable')
     await client.send('CSS.enable')
     const { root } = await client.send('DOM.getDocument')
-    for (const selector of ['.brand', 'h2', '.workspace-header .right .primary']) {
+    for (const selector of [
+      '.brand',
+      toolbar === '.toolbar' ? '.toolbar > button' : 'h2',
+      '.workspace-header .right .primary',
+    ]) {
       const { nodeId } = await client.send('DOM.querySelector', { nodeId: root.nodeId, selector })
       const { fonts } = await client.send('CSS.getPlatformFontsForNode', { nodeId })
       assert.ok(
@@ -46,11 +50,13 @@ try {
   }
   await page.goto(base + '?playground')
   await checkLayout('.toolbar')
+  await button('Board menu').click()
   await button('Dark mode').click()
   await page.waitForSelector('.app.dark')
   await button('Customize').click()
   await button('Physics').click()
   await button('Close').click()
+  await button('Board menu').click()
   await button('Light mode').click()
   await button('Board menu').click()
   await button('Duplicate note').click()

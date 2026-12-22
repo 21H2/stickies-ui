@@ -201,11 +201,9 @@ export function Inspector({
         <IconButton label="Reset note style" onClick={reset}>
           <RotateCcw />
         </IconButton>
-        <span className="mobile">
-          <IconButton label="Close" onClick={close}>
-            <X />
-          </IconButton>
-        </span>
+        <IconButton label="Close" onClick={close}>
+          <X />
+        </IconButton>
       </div>
       <div className="segments">
         {['Appearance', 'Physics'].map((t, i) => (

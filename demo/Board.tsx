@@ -2,7 +2,6 @@ import { useEffect, useState, useRef, useMemo } from 'react'
 import {
   Moon,
   Sun,
-  Wind,
   Plus,
   Minus,
   Maximize,
@@ -15,13 +14,12 @@ import {
   ListChecks,
   Image as Picture,
   Hand,
-  Ellipsis,
+  ChevronDown,
   Trash2,
   RotateCcw,
   Copy,
   X,
   Check,
-  SlidersHorizontal,
   Eraser,
   FlipHorizontal2,
   Download,
@@ -29,8 +27,8 @@ import {
 } from 'lucide-react'
 import { StickyNote, formats, createNote, colors, stack } from '../src'
 import type { StickyNoteHandle, Tool, Note, Typeface, Format } from '../src'
-import { IconButton, Inspector, Toggle, types, Thumb } from './Inspector'
-import { makeItem, samples } from './samples'
+import { IconButton, Inspector, types, Thumb } from './Inspector'
+import { makeItem, samples, starterBoard } from './samples'
 import type { Item } from './samples'
 import { WorkspaceHeader } from './WorkspaceHeader'
 
@@ -40,9 +38,9 @@ function init(): Item[] {
     const saved = JSON.parse(localStorage.getItem(key) ?? 'null')
     if (saved?.length) return saved
   } catch {}
-  return samples()
+  return starterBoard()
 }
-type Modal = 'Library' | 'Docs' | 'Get code' | 'Reset board' | 'Clear board'
+type Modal = 'Library' | 'Get code' | 'Reset board' | 'Clear board'
 const inkColors = ['#222222', '#ca3447', '#2758bd', '#187256', '#ffffff']
 const toolbar = [
   ['select', 'Select (V)', MousePointer2],
@@ -67,7 +65,8 @@ export default function Board() {
     [fontSize, setSize] = useState(28)
   const [dark, setDark] = useState(() => localStorage.getItem('stickies-theme') === 'dark'),
     [menu, setMenu] = useState(false),
-    [mobile, setMobile] = useState(false)
+    [tools, setTools] = useState(false),
+    [customize, setCustomize] = useState(false)
   const [modal, setModal] = useState<Modal | null>(null),
     [copied, setCopied] = useState(false)
   const [zoom, setZoom] = useState(1),
@@ -127,10 +126,25 @@ export default function Board() {
       window.removeEventListener('pagehide', saveBoard)
     }
   }, [items])
-  useEffect(() => {
-    const observer = new ResizeObserver(([{ contentRect: r }]) =>
-      setFit(Math.max(0.24, Math.min((r.width - 20) / 710, (r.height - 155) / 630, 1.5))),
+  function fitBoard() {
+    const r = board.current!.getBoundingClientRect()
+    const extent = itemsRef.current.reduce(
+      ([x, y], note) => {
+        const [w, h] = formats[note.format]
+        return [
+          Math.max(x, Math.abs(note.x + w / 2 - 355) * 2 + w * note.scale),
+          Math.max(y, Math.abs(note.y + h / 2 - 315) * 2 + h * note.scale),
+        ]
+      },
+      [660, 600],
     )
+    setFit(
+      Math.max(0.18, Math.min((r.width - 24) / (extent[0] + 58), (r.height - 118) / (extent[1] + 36), 1.32)),
+    )
+  }
+  useEffect(() => {
+    // Keep the camera steady while a note is moving.
+    const observer = new ResizeObserver(fitBoard)
     observer.observe(board.current!)
     return () => observer.disconnect()
   }, [])
@@ -185,6 +199,7 @@ export default function Board() {
     })
   }
   function center() {
+    fitBoard()
     setPan([0, 0])
     setZoom(1)
   }
@@ -211,7 +226,7 @@ export default function Board() {
     setModal(null)
     setMenu(false)
     setTool('select')
-    setMobile(false)
+    setCustomize(false)
     if (!duplicate) requestAnimationFrame(() => noteRefs.current.get(item.id)?.addText())
   }
   function remove() {
@@ -225,6 +240,7 @@ export default function Board() {
   function setMode(mode: Mode) {
     setTool(mode)
     setMenu(false)
+    setTools(false)
     if (n.back && mode !== 'select' && mode !== 'hand') patch({ back: false })
   }
   useEffect(() => {
@@ -232,8 +248,9 @@ export default function Board() {
       if (e.isComposing) return
       if (e.key === 'Escape') {
         setModal(null)
+        setTools(false)
         setMenu(false)
-        setMobile(false)
+        setCustomize(false)
         setTool('select')
         return
       }
@@ -326,32 +343,26 @@ export function MyNote() {
   const bonded = n.contact ?? 1
   return (
     <div
-      className={'app' + (dark ? ' dark' : '') + (mobile ? ' open' : '')}
+      className={'app' + (dark ? ' dark' : '') + (customize ? ' open' : '')}
       data-revision={revision}
       onPointerDownCapture={(e) => {
-        if (menu && !(e.target as Element).closest('.top-left')) setMenu(false)
+        const node = e.target as Element
+        if (menu && !node.closest('.board-options')) setMenu(false)
+        if (tools && !node.closest('.tool-picker')) setTools(false)
       }}
     >
       <WorkspaceHeader>
-        <button onClick={() => setModal('Library')}>Library</button>
-        <button onClick={() => setModal('Docs')}>Docs</button>
-        <IconButton
-          label={dark ? 'Light mode' : 'Dark mode'}
-          onClick={() => {
-            setDark(!dark)
-            localStorage.setItem('stickies-theme', dark ? 'light' : 'dark')
-          }}
-        >
-          {dark ? <Sun /> : <Moon />}
-        </IconButton>
+        <a href="/docs">Docs</a>
         <button
-          className="primary"
           onClick={() => {
             setCopied(false)
             setModal('Get code')
           }}
         >
           Get code
+        </button>
+        <button className="primary" title="New note (N)" onClick={() => add()}>
+          Add note
         </button>
       </WorkspaceHeader>
       <main>
@@ -403,81 +414,6 @@ export function MyNote() {
               />
             ))}
           </div>
-          <div className="top-left panel">
-            <IconButton label="Undo" disabled={!past.current.length} onClick={() => history(true)}>
-              <Undo2 />
-            </IconButton>
-            <IconButton label="Redo" disabled={!future.current.length} onClick={() => history(false)}>
-              <Redo2 />
-            </IconButton>
-            <IconButton label="Board menu" active={menu} onClick={() => setMenu(!menu)}>
-              <Ellipsis />
-            </IconButton>
-            {menu && (
-              <div className="popup">
-                <button
-                  onClick={() => {
-                    patch({ back: !n.back })
-                    setMenu(false)
-                  }}
-                >
-                  <FlipHorizontal2 />
-                  Flip note
-                </button>
-                <button onClick={() => add(n.format, true)}>
-                  <Copy />
-                  Duplicate note
-                </button>
-                <button onClick={remove}>
-                  <Trash2 />
-                  Delete note
-                </button>
-                <button
-                  onClick={() => {
-                    selected?.peel()
-                    setMenu(false)
-                  }}
-                >
-                  <ArrowDownToLine />
-                  Peel & drop
-                </button>
-                <a className="menu-lab" href="?lab">
-                  Paper lab
-                </a>
-                <button
-                  onClick={() => {
-                    setMenu(false)
-                    download()
-                  }}
-                >
-                  <Download />
-                  Export JSON
-                </button>
-                {(['Reset board', 'Clear board'] as Modal[]).map((t) => (
-                  <button
-                    key={t}
-                    onClick={() => {
-                      setMenu(false)
-                      setModal(t)
-                    }}
-                  >
-                    <RotateCcw />
-                    {t}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-          <div className="top-right panel">
-            <Wind />
-            <button onClick={gust}>Wind</button>
-            <Toggle label="Wind simulation" checked={windy} change={gust} />
-          </div>
-          <div className="mobile customize panel">
-            <IconButton label="Customize" onClick={() => setMobile(true)}>
-              <SlidersHorizontal />
-            </IconButton>
-          </div>
           {(tool === 'place' || tool === 'select') && (
             <div className={'placement-hint panel' + (tool === 'place' ? ' shown' : '')} aria-live="polite">
               <span className="pick">{tool === 'place' ? 'Click to pick up · Click to place' : ''}</span>
@@ -519,15 +455,149 @@ export function MyNote() {
               Re-stick {fallen.length} {fallen.length === 1 ? 'note' : 'notes'}
             </button>
           )}
-          <div className="toolbar panel" role="toolbar" aria-label="Note tools">
-            {toolbar.map(([mode, title, Icon]) => (
-              <IconButton key={mode} label={title} active={tool === mode} onClick={() => setMode(mode)}>
-                <Icon fill={mode === 'select' ? 'currentColor' : 'none'} />
-              </IconButton>
-            ))}
-            <IconButton label="Add image" onClick={() => input.current?.click()}>
-              <Picture />
-            </IconButton>
+          <div className="toolbar" role="toolbar" aria-label="Note tools">
+            <div className="tool-picker">
+              <button aria-label="Tools" aria-expanded={tools} onClick={() => setTools(!tools)}>
+                {tool === 'select'
+                  ? 'Tools'
+                  : tool === 'place'
+                    ? 'Place'
+                    : tool === 'eraser'
+                      ? 'Eraser'
+                      : toolbar.find(([key]) => key === tool)?.[1].split(' (')[0]}{' '}
+                <ChevronDown />
+              </button>
+              {tools && (
+                <div className="popup">
+                  {toolbar.map(([mode, title, Icon]) => (
+                    <button
+                      key={mode}
+                      aria-pressed={tool === mode}
+                      aria-label={title}
+                      onClick={() => setMode(mode)}
+                    >
+                      <Icon />
+                      {title.split(' (')[0]}
+                      <kbd>{title.at(-2)}</kbd>
+                    </button>
+                  ))}
+                  <button
+                    onClick={() => {
+                      setTools(false)
+                      input.current?.click()
+                    }}
+                  >
+                    <Picture />
+                    Add image
+                  </button>
+                </div>
+              )}
+            </div>
+            <button aria-pressed={customize} onClick={() => setCustomize(!customize)}>
+              Customize
+            </button>
+            <button onClick={() => setModal('Library')}>Library</button>
+            <button role="switch" aria-label="Wind simulation" aria-checked={windy} onClick={gust}>
+              Wind{windy ? ' on' : ''}
+            </button>
+            <div className="board-options">
+              <button aria-label="Board menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>
+                More <ChevronDown />
+              </button>
+              {menu && (
+                <div className="popup">
+                  <div className="zoom">
+                    <IconButton
+                      label="Zoom out"
+                      disabled={zoom <= 0.3}
+                      onClick={() => setZoom(Math.max(0.3, zoom - 0.1))}
+                    >
+                      <Minus />
+                    </IconButton>
+                    <button aria-label="Reset zoom" onClick={() => setZoom(1)}>
+                      {Math.round(zoom * 100)}%
+                    </button>
+                    <IconButton
+                      label="Zoom in"
+                      disabled={zoom >= 3}
+                      onClick={() => setZoom(Math.min(3, zoom + 0.1))}
+                    >
+                      <Plus />
+                    </IconButton>
+                    <IconButton
+                      label="Recenter board"
+                      onClick={() => {
+                        center()
+                        setMenu(false)
+                      }}
+                    >
+                      <Maximize />
+                    </IconButton>
+                  </div>
+                  <button
+                    onClick={() => {
+                      setDark(!dark)
+                      localStorage.setItem('stickies-theme', dark ? 'light' : 'dark')
+                      setMenu(false)
+                    }}
+                  >
+                    {dark ? <Sun /> : <Moon />}
+                    {dark ? 'Light mode' : 'Dark mode'}
+                  </button>
+                  <button
+                    onClick={() => {
+                      patch({ back: !n.back })
+                      setMenu(false)
+                    }}
+                  >
+                    <FlipHorizontal2 />
+                    Flip note
+                  </button>
+                  <button onClick={() => add(n.format, true)}>
+                    <Copy />
+                    Duplicate note
+                  </button>
+                  <button onClick={remove}>
+                    <Trash2 />
+                    Delete note
+                  </button>
+                  <button
+                    onClick={() => {
+                      selected?.peel()
+                      setMenu(false)
+                    }}
+                  >
+                    <ArrowDownToLine />
+                    Peel & drop
+                  </button>
+                  <a className="menu-lab" href="/lab">
+                    Paper lab
+                  </a>
+                  <button
+                    onClick={() => {
+                      setMenu(false)
+                      download()
+                    }}
+                  >
+                    <Download />
+                    Export JSON
+                  </button>
+                  {(['Reset board', 'Clear board'] as Modal[]).map((t) => (
+                    <button
+                      key={t}
+                      onClick={() => {
+                        setMenu(false)
+                        setModal(t)
+                      }}
+                    >
+                      <RotateCcw />
+                      {t}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
             <input
               ref={input}
               type="file"
@@ -538,10 +608,6 @@ export function MyNote() {
                 e.target.value = ''
               }}
             />
-            <button className="add" aria-label="Add note" title="New note (N)" onClick={() => add()}>
-              <Plus />
-              <span>Add note</span>
-            </button>
             {['draw', 'eraser', 'text', 'list'].includes(tool) && (
               <div className="palette panel">
                 {inkColors.map((c) => (
@@ -599,20 +665,18 @@ export function MyNote() {
               </div>
             )}
           </div>
-          <div className="zoom panel">
-            <IconButton label="Zoom out" onClick={() => setZoom(Math.max(0.3, zoom - 0.1))}>
-              <Minus />
-            </IconButton>
-            <button onClick={() => setZoom(1)}>{Math.round(zoom * 100)}%</button>
-            <IconButton label="Zoom in" onClick={() => setZoom(Math.min(3, zoom + 0.1))}>
-              <Plus />
-            </IconButton>
-            <IconButton label="Recenter board" onClick={center}>
-              <Maximize />
-            </IconButton>
-          </div>
+          {(past.current.length > 0 || future.current.length > 0) && (
+            <div className="board-history">
+              <IconButton label="Undo" disabled={!past.current.length} onClick={() => history(true)}>
+                <Undo2 />
+              </IconButton>
+              <IconButton label="Redo" disabled={!future.current.length} onClick={() => history(false)}>
+                <Redo2 />
+              </IconButton>
+            </div>
+          )}
         </div>
-        {mobile && <div className="backdrop mobile" onClick={() => setMobile(false)} />}
+        {customize && <div className="backdrop mobile" onClick={() => setCustomize(false)} />}
         <Inspector
           n={n}
           patch={(v) => patch(v)}
@@ -620,10 +684,10 @@ export function MyNote() {
           copy={() => add(n.format, true)}
           remove={remove}
           life={progress[n.id] ?? 1}
-          close={() => setMobile(false)}
+          close={() => setCustomize(false)}
           peel={() => {
             selected?.peel()
-            setMobile(false)
+            setCustomize(false)
           }}
           restick={() => selected?.restick()}
         />
@@ -695,42 +759,6 @@ export function MyNote() {
                 </div>
                 <p>Choose a material to apply it to the selected note.</p>
               </>
-            ) : modal === 'Docs' ? (
-              <>
-                <h3>Working on the board</h3>
-                <p>
-                  Click a note to customize it. Drag the center to move it. Pull any edge or corner to peel,
-                  even with the resting curl off. Stop partway to leave some glue attached or keep pulling to
-                  free the note. Carry it to a new position and release to stick it. Hold a partial fold down
-                  or rub across its top strip. Space also presses down a focused note. Double-click to write
-                  or edit.
-                </p>
-                <p>
-                  Choose Pick &amp; place (P) to click a note and then its destination. While holding it, use
-                  the wheel, Q/E or a second finger to rotate. Escape cancels placement. Hold Alt to grab an
-                  edge without peeling. Use T for text, D to draw, L for a checklist, V to select, H to pan
-                  and N for a new note. Use Enter for another task and Escape to finish. The image button adds
-                  a picture to the active note. Move pictures with the text tool.
-                </p>
-                <h3>Paper and physics</h3>
-                <p>
-                  Open Physics to inspect the adhesive, adjust grip and switch on aging. Each move wears the
-                  simulated glue. Fasteners resist a deliberate pull and prevent timed falls. Peel & drop
-                  releases even a pinned note. Re-stick returns fallen notes.
-                </p>
-                <p>
-                  Open the <a href="?lab">Paper lab</a> to tune stock, lighting and bending, inspect the mesh
-                  or fit a reference photo.
-                </p>
-                <h3>React API</h3>
-                <p>
-                  Build the package with <code>npm run library</code> and install the folder locally. Import
-                  the stylesheet once. Use <code>defaultValue</code> for a standalone note or{' '}
-                  <code>value</code> with <code>onChange</code> to own its state. Get code exports a complete
-                  example.
-                </p>
-                <p>Changes stay in this browser. Export JSON from the board menu for a snapshot.</p>
-              </>
             ) : (
               <>
                 <p>
@@ -741,7 +769,7 @@ export function MyNote() {
                 <button
                   className="primary"
                   onClick={() => {
-                    const next = modal === 'Reset board' ? samples() : [makeItem('Square', 0)]
+                    const next = modal === 'Reset board' ? starterBoard() : [makeItem('Square', 0)]
                     update(next)
                     setId(next[0].id)
                     commit()

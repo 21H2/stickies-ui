@@ -138,15 +138,15 @@ export function samples(): Item[] {
   return [
     {
       ...createNote({
-        seed:19,
+        seed: 19,
         x: 54,
         y: 30,
         angle: -7,
         attachment: 'Pin',
         curl: 19,
         blocks: [
-          { ...title('Make it', 30, 49), font: 'Marker' },
-          { ...title('stick!', 83, 59), font: 'Marker' },
+          { ...title('Back in', 34, 45), font: 'Marker', angle: -2 },
+          { ...title('5 min!', 82, 53), font: 'Marker', angle: 1 },
         ],
         strokes: smile,
       }),
@@ -154,7 +154,7 @@ export function samples(): Item[] {
     },
     {
       ...createNote({
-        seed:54,
+        seed: 54,
         x: 382,
         y: 39,
         angle: 6,
@@ -163,9 +163,16 @@ export function samples(): Item[] {
         curl: 10,
         color: colors[2][1],
         blocks: [
-          createText('To-do', { x: 34, y: 17, size: 43 }),
-          ...['Sketch ideas', 'Pick colors', 'Ship it!'].map((text, i) =>
-            createText(text, { x: 72, y: 86 + i * 46, width: 203, size: 33, checked: i === 0 }),
+          createText('Picnic', { x: 34, y: 17, size: 43, angle: -2 }),
+          ...['Buy limes', 'Get ice', 'Text Noor'].map((text, i) =>
+            createText(text, {
+              x: 72,
+              y: 86 + i * 46,
+              width: 203,
+              size: 33,
+              angle: [1, -3, 1][i],
+              checked: i === 0,
+            }),
           ),
         ],
         strokes: hearts,
@@ -174,7 +181,7 @@ export function samples(): Item[] {
     },
     {
       ...createNote({
-        seed:89,
+        seed: 89,
         x: 18,
         y: 350,
         angle: 5,
@@ -183,28 +190,31 @@ export function samples(): Item[] {
         color: colors[4][1],
         curl: 8,
         attachment: 'Clip',
-        blocks: [{ ...title('Adventure awaits', 9, 32, 310), x: 14 }],
+        blocks: [{ ...title('Mt. Hood, 6am', 8, 32, 310), angle: -1 }],
         strokes: scenery,
       }),
       id: 'hills',
     },
     {
       ...createNote({
-        seed:124,
+        seed: 124,
         x: 365,
         y: 333,
         angle: -6,
         scale: 0.92,
         color: colors[5][1],
         curl: 13,
-        blocks: [title('Little things', 24, 42), title('matter.', 70, 44)],
+        blocks: [
+          { ...title('Daisies', 25, 45), angle: -2 },
+          { ...title('for Jo', 70, 44), angle: 2 },
+        ],
         strokes: flower,
       }),
       id: 'flower',
     },
     {
       ...createNote({
-        seed:159,
+        seed: 159,
         x: 199,
         y: 537,
         angle: -4,
@@ -226,9 +236,58 @@ export function makeItem(format: Format, i: number): Item {
       x: 350 - w / 2 + ((i % 4) - 2) * 24,
       y: 310 - h / 2 + ((i % 3) - 1) * 24,
       color: colors[i % 14][1],
-      seed: i*43+91,
-      angle: Math.sin(i*6.92)*2,
+      seed: i * 43 + 91,
+      angle: Math.sin(i * 6.92) * 2,
     }),
     id: crypto.randomUUID(),
   }
+}
+
+// Only used to seed a fresh board. Saved positions and writing stay untouched.
+export function starterBoard(): Item[] {
+  const [invite, list, trip, plant, flag] = samples()
+  invite.blocks = [
+    { ...title('Save me', 34, 43), font: 'Marker', angle: -2 },
+    { ...title('a seat!', 81, 53), font: 'Marker', angle: 1 },
+  ]
+  list.blocks = [
+    createText('Friday', { x: 32, y: 20, size: 42, angle: -3 }),
+    ...['Pick up film', 'Coffee at 4', 'Call Mia'].map((text, i) =>
+      createText(text, {
+        x: 72,
+        y: 87 + i * 45,
+        width: 201,
+        size: 32,
+        angle: [1, -2, 1][i],
+        checked: i === 0,
+      }),
+    ),
+  ]
+  trip.blocks = [{ ...title('Rainier, July 24', 7, 32, 310), angle: 1 }]
+  plant.blocks = [
+    { ...title('Water the', 31, 42), angle: -3 },
+    { ...title('basil', 70, 45), angle: 2 },
+  ]
+  flag.angle = -3
+  const wide = innerWidth >= 940 && innerWidth / innerHeight > 1.18
+  const positions = wide
+    ? [
+        [-135, 92],
+        [220, 15],
+        [200, 332],
+        [560, 164],
+        [-98, 425],
+      ]
+    : [
+        [45, 37],
+        [376, 35],
+        [20, 369],
+        [370, 342],
+        [85, 625],
+      ]
+  return [invite, list, trip, plant, flag].map((item, i) => ({
+    ...item,
+    x: positions[i][0],
+    y: positions[i][1],
+  }))
 }

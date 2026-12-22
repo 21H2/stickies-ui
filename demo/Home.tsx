@@ -2,6 +2,7 @@ import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Copy, Check } from 'lucide-react'
 import { StickyNote, stack, createText } from '../src'
 import { samples } from './samples'
+import { author, portfolio } from './docs/pages'
 import './home.css'
 
 const grid: Record<string, number[]> = {
@@ -9,7 +10,7 @@ const grid: Record<string, number[]> = {
   todo: [359, 30],
   hills: [27, 370],
   flower: [361, 345],
-  drag: [107, 588],
+  drag: [90, 609],
 }
 function examples() {
   return samples().map((note) => {
@@ -180,8 +181,9 @@ export default function Home() {
       <nav aria-label="Main">
         <a href={npm}>stickies-ui</a>
         <a href="#features">Features</a>
-        <a href="?playground">Playground</a>
-        <a href="?lab">Paper lab</a>
+        <a href="/docs">Docs</a>
+        <a href="/playground">Playground</a>
+        <a href="/lab">Paper lab</a>
         <a href="#usage">Get started</a>
       </nav>
       <section className="hero">
@@ -201,7 +203,7 @@ export default function Home() {
             Pull from any edge and let go halfway. The paper holds its curl until you pick it up again or
             press it flat.
           </p>
-          <a href="?lab">Explore the paper lab</a>
+          <a href="/lab">Explore the paper lab</a>
         </div>
       </section>
       <section className="feature">
@@ -211,7 +213,7 @@ export default function Home() {
             Edit a list or check off a task here. Open the playground to draw, add images, or try a different
             paper size.
           </p>
-          <a href="?playground">Open the playground</a>
+          <a href="/playground">Open the playground</a>
         </div>
         <FeatureNote kind="write" />
       </section>
@@ -222,7 +224,7 @@ export default function Home() {
             Install stickies-ui in a React 18 or later project. Import the stylesheet once and put each note
             inside a positioned parent.
           </p>
-          <a href={github + '#use-the-package'}>Read the docs</a>
+          <a href="/docs">Read the docs</a>
         </div>
         <div>
           <pre>
@@ -235,7 +237,7 @@ export default function Home() {
         <a href={npm}>npm</a>
         <a href={github}>GitHub</a>
         <a href={github + '/issues'}>Issues</a>
-        <a href="#top">Back to top</a>
+        <a href={portfolio}>By {author}</a>
       </footer>
     </main>
   )

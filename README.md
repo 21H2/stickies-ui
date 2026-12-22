@@ -2,12 +2,17 @@
 
 Editable React notes with WebGL 2 rendering, a TypeScript sheet solver, and an optional WebGPU ambient occlusion bake.
 
+[Documentation](https://stickies.umesh.lol/docs) · [StickyNote props](https://stickies.umesh.lol/docs/sticky-note) · [Fastener](https://stickies.umesh.lol/docs/fastener) · [Live playground](https://stickies.umesh.lol/playground)
+
+Created by [Umesh Kumar Sharma](https://www.umesh.lol/).
+
 ## Run the playground
 
-Use Node 24 or later. Run `npm ci` and `npm run dev`. The [homepage](https://stickies-ui.vercel.app/) has live examples you can rearrange without affecting saved notes. Open [Playground](https://stickies-ui.vercel.app/?playground) to work on your board or [Paper lab](https://stickies-ui.vercel.app/?lab) to tune materials. The playground saves the board in local storage. Uploaded images are resized locally and saved with the notes. Export the board as JSON from the three-dot menu if you need a snapshot.
+Use Node 24 or later. Run `npm ci` and `npm run dev`. The [homepage](https://stickies.umesh.lol/) has live examples you can rearrange without affecting saved notes. Open [Playground](https://stickies.umesh.lol/playground) to work on your board or [Paper lab](https://stickies.umesh.lol/lab) to tune materials. The playground saves the board in local storage. Uploaded images are resized locally and saved with the notes. Export the board as JSON from **More** if you need a snapshot.
 
-- Click a note to customize it. Drag the body to reposition it. Double-click to write or edit. Pull any edge or corner to peel. Release partway to keep the remaining glue attached. Hold or rub the strip to bond it again. Space presses a focused note down.
+- Click a note to select it. Drag the body to reposition it. Double-click to write or edit. Pull any edge or corner to peel. Release partway to keep the remaining glue attached. Hold or rub the strip to bond it again. Space presses a focused note down.
 - Use **P** for Pick & place, **V** to select, **H** to pan, **N** for a new note, **D** to draw, **L** to add a task and **T** to type or move an image. Press Enter in a checklist to add another task. Escape finishes editing. Undo and redo use the usual keyboard shortcuts.
+- Open **Tools** for writing, drawing and adding an image. Use **Customize** for appearance and physics. Hand, Print and Marker vary the tilt, baseline and ink of individual letters in Latin text. The note seed keeps the writing steady as you move or zoom. Choose Sans for uniform lettering.
 - Open **Library** to insert any of six formats. The color name expands the full palette. **Get code** generates JSX with the selected note’s text, paths, images and settings.
 - **Wind** on the board applies gusts to all notes. The Physics panel adjusts one note. For a timed fall, choose None under Attachment and enable Age adhesive. Peel & drop forces a release. Re-stick brings the content back.
 
@@ -19,7 +24,7 @@ For click-to-place, select **Pick & place**. Click or tap a note once and click 
 
 ## Paper lab
 
-Open **Docs → Paper lab** or [launch the local lab](http://127.0.0.1:5173/?lab). The single-sheet scene has six stocks, diagnostic views and an optional ray-traced ambient occlusion bake. Try a large curl and switch between Beauty, Wireframe, Surface normals and Ambient visibility. Change the fiber angle, then turn up Wind to see the difference in bending. Multi-sheet scenes exercise the shared renderer.
+Open **Paper lab** or [launch the local lab](http://127.0.0.1:5173/?lab). The single-sheet scene has six stocks, diagnostic views and an optional ray-traced ambient occlusion bake. Try a large curl and switch between Beauty, Wireframe, Surface normals and Ambient visibility. Change the fiber angle, then turn up Wind to see the difference in bending. Multi-sheet scenes exercise the shared renderer.
 
 **Save paper settings** downloads JSON that can be passed to `createNote()`. For example, `createNote({material: 'Kraft', curl: 28, paper: {fiberAngle: 65, humidity: 0.48, occlusion: 1}})` rotates the grain and enables a resting visibility bake.
 
@@ -42,7 +47,7 @@ Use `compareImages(a, b)` with matching RGBA ImageData, or `fitPaper(reference, 
 
 ## Use the package
 
-Install with `npm install stickies-ui`. Run `npm run build` to produce the ESM library, types and bundled CSS in `dist/` and the static playground in `site/`. Run `npm pack` to build a local tarball. In a React project install the tarball with `npm install /path/to/stickies-ui-1.0.0.tgz`. The package requires React and React DOM 18 or later.
+Install with `npm install stickies-ui`. Run `npm run build` to produce the ESM library, types and bundled CSS in `dist/` and the static playground in `site/`. Run `npm pack` to build a local tarball. In a React project install the tarball with `npm install /path/to/stickies-ui-1.0.1.tgz`. The package requires React and React DOM 18 or later.
 
 ```tsx
 import { useRef, useState } from 'react'
@@ -107,6 +112,7 @@ For custom renderers, initialize `motion()`, call `advance(state, note, dt)` at 
 - With the dev server running on port 5173, run `npx playwright install chromium` if necessary and `npm run test:browser` for the interaction suite.
 - `npm run test:interaction` checks fast releases, rotation, interrupted curls, touch and click-to-place.
 - `npm run test:material` exercises eight peel directions, pressure, touch, visibility parity and exposure recovery in Chromium.
+- `npm run test:docs` checks every docs page, live components, search and copyable examples.
 - `node tests/home.mjs` verifies responsive layouts, clipboard actions, note interactions, and navigation.
 - `node tests/workspaces.mjs` checks playground and lab controls, responsive layouts, font rendering, and settings export.
 - `node tests/view.mjs` captures desktop and mobile previews. `node tests/speed.mjs` measures the five-note wind scene.

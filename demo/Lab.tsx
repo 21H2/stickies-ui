@@ -307,7 +307,7 @@ export default function Lab() {
         <h2>Paper settings</h2>
         <nav aria-label="Sheet count" className="sheet-count">
           {[1, 10, 50, 100].map((i) => (
-            <a key={i} aria-current={i === count ? 'page' : undefined} href={'?lab&count=' + i}>
+            <a key={i} aria-current={i === count ? 'page' : undefined} href={'/lab?count=' + i}>
               {i} {i === 1 ? 'sheet' : 'sheets'}
             </a>
           ))}

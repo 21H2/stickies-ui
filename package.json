@@ -1,17 +1,18 @@
 {
   "name": "stickies-ui",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "Editable paper notes, materials and interactive adhesion for React",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && npm run library",
+    "build": "tsc --noEmit && vite build && node scripts/prerender.mjs && npm run library",
     "library": "vite build --config vite.lib.ts && tsc -p tsconfig.lib.json",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "test:browser": "node tests/playground.mjs",
     "prepack": "npm run library",
     "test:material": "node tests/peel.mjs && node tests/visibility.mjs && node tests/calibration.mjs",
-    "test:interaction": "node tests/carry.mjs && node tests/release.mjs"
+    "test:interaction": "node tests/carry.mjs && node tests/release.mjs",
+    "test:docs": "node tests/docs.mjs"
   },
   "files": [
     "dist",
@@ -56,8 +57,9 @@
     "type": "git",
     "url": "git+https://github.com/21H2/stickies-ui.git"
   },
-  "homepage": "https://github.com/21H2/stickies-ui#readme",
+  "homepage": "https://stickies.umesh.lol/",
   "bugs": {
     "url": "https://github.com/21H2/stickies-ui/issues"
-  }
+  },
+  "author": "Umesh Kumar Sharma (https://www.umesh.lol/)"
 }

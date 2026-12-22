@@ -85,7 +85,7 @@ try {
   assert.ok(Math.abs(start.x - dropped.x - 115) < 2 && Math.abs(dropped.y - start.y - 50) < 2)
   await page.getByRole('button', { name: 'Reset notes' }).click()
   assert.ok(Math.abs((await flag.boundingBox()).x - start.x) < 2)
-  const check = page.getByRole('checkbox', { name: 'Pick colors' })
+  const check = page.getByRole('checkbox', { name: 'Get ice' })
   await check.click()
   assert.equal(await check.getAttribute('aria-checked'), 'true')
   assert.equal(await page.evaluate(() => localStorage.getItem('stickies-playground-v1')), null)

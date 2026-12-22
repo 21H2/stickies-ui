@@ -175,8 +175,7 @@ h3,
   height: 20px;
 }
 .primary,
-.outline,
-.add {
+.outline {
   height: 38px;
   border-radius: 5px;
   padding: 0 16px;
@@ -186,8 +185,7 @@ h3,
   background: var(--text);
   color: var(--paper-ui);
 }
-.primary:hover,
-.add:hover {
+.primary:hover {
   filter: brightness(0.92);
 }
 main {
@@ -205,7 +203,7 @@ main {
 }
 .world {
   position: absolute;
-  top: calc(50% - 332px);
+  top: calc(50% - 341px);
   left: calc(50% - 355px);
   width: 710px;
   height: 630px;
@@ -233,19 +231,7 @@ main {
   padding: 4px;
   z-index: 2;
 }
-.top-left {
-  z-index: 4;
-  left: 22px;
-  top: 21px;
-}
-.top-right {
-  top: 21px;
-  right: 22px;
-  padding: 0 13px;
-  height: 44px;
-  gap: 8px;
-}
-.top-right .switch {
+.switch {
   margin-left: 4px;
 }
 .top-right svg.lucide {
@@ -285,36 +271,70 @@ main {
   transform: translateX(14px);
 }
 .toolbar {
-  width: max-content;
-  bottom: 26px;
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 3vw, 46px);
+  bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
-  gap: 4px;
-  padding: 6px;
+  white-space: nowrap;
+  padding: 0 18px;
+  background: var(--bg);
+  border-radius: 6px;
 }
-.toolbar > .icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 5px;
+.toolbar > button,
+.tool-picker > button,
+.board-options > button {
+  min-height: 44px;
+  gap: 5px;
+  font-size: 14px;
 }
-.toolbar > .icon.active {
-  background: var(--text);
-  color: var(--paper-ui);
+.toolbar button:hover {
+  color: var(--muted);
 }
-.toolbar button svg.lucide {
-  width: 20px;
-  height: 20px;
+.toolbar > button[aria-checked='true'],
+.toolbar > button[aria-pressed='true'] {
+  font-weight: 570;
 }
-.add {
-  height: 40px;
-  margin-left: 5px;
-  background: var(--soft);
-  color: var(--text);
+.tool-picker > button svg.lucide,
+.board-options > button svg.lucide {
+  width: 14px;
+  height: 14px;
+}
+.board-history {
+  position: absolute;
+  top: 15px;
+  left: 20px;
+  display: flex;
   gap: 6px;
-  font-weight: 480;
+  background: var(--bg);
+  border-radius: 6px;
 }
-.add svg.lucide {
-  stroke-width: 2.2;
+.board-options,
+.tool-picker {
+  position: relative;
+  z-index: 3;
+}
+.board-options .popup {
+  left: auto;
+  right: 0;
+}
+.toolbar .popup kbd {
+  margin-left: auto;
+  color: var(--muted);
+  font: inherit;
+  font-size: 11px;
+}
+.toolbar .popup button[aria-pressed='true'] {
+  background: var(--soft);
+  font-weight: 530;
+}
+.toolbar .popup svg.lucide {
+  width: 16px;
+  height: 16px;
 }
 .palette {
   width: max-content;
@@ -340,28 +360,22 @@ main {
   border-radius: 6px;
 }
 .zoom {
-  bottom: 33px;
-  left: 22px;
-  gap: 0;
-}
-.zoom button:nth-child(2) {
-  font-size: 13px;
-  font-weight: 500;
-  min-width: 48px;
-}
-.zoom button svg.lucide {
-  width: 16px;
-  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
 }
 .popup {
   display: grid;
   position: absolute;
   left: 0;
-  top: calc(100% + 7px);
+  bottom: calc(100% + 7px);
+  max-height: calc(100dvh - 162px);
+  overflow: auto;
   padding: 5px;
   border: 1px solid var(--border);
   background: var(--paper-ui);
-  width: 190px;
+  width: 206px;
   box-shadow: 0 6px 22px #0001;
   border-radius: 5px;
 }
@@ -391,10 +405,13 @@ main {
 }
 aside {
   width: var(--side);
-  display: flex;
+  display: none;
   flex-direction: column;
   background: var(--paper-ui);
   z-index: 3;
+}
+.open aside {
+  display: flex;
 }
 .aside-top {
   padding: 19px calc(var(--pad) - 6px) 15px var(--pad);
@@ -894,12 +911,6 @@ section p {
     width: 26px;
     height: 26px;
   }
-  .toolbar {
-    bottom: 18px;
-  }
-  .zoom {
-    bottom: 25px;
-  }
 }
 @media (max-width: 1170px) {
   .app,
@@ -907,51 +918,11 @@ section p {
     --side: 290px;
     --pad: 17px;
   }
-  .toolbar {
-    gap: 2px;
-    padding: 6px;
-  }
-  .toolbar > .icon {
-    width: 36px;
-    height: 36px;
-  }
-  .add {
-    height: 36px;
-    padding: 0 10px;
-  }
-  .zoom {
-    left: 15px;
-    bottom: calc(26px + 3px);
-  }
-  .zoom .icon {
-    width: 28px;
-  }
-  .zoom button:nth-child(2) {
-    min-width: 38px;
-  }
-  .top-left {
-    left: 15px;
-  }
-  .top-right {
-    right: 15px;
-  }
 }
 @media (max-width: 1100px) {
   .return {
     top: auto;
     bottom: 90px;
-  }
-  .zoom {
-    bottom: auto;
-    top: 21px;
-    left: 140px;
-  }
-  .zoom .icon {
-    width: 32px;
-    height: 34px;
-  }
-  .zoom button:nth-child(2) {
-    min-width: 38px;
   }
 }
 @media (max-width: 900px) {
@@ -969,10 +940,6 @@ section p {
   }
   .mobile {
     display: flex;
-  }
-  .customize {
-    right: 160px;
-    top: 21px;
   }
   .workspace-header {
     padding: 0 18px;
@@ -1038,28 +1005,25 @@ section p {
 }
 @media (max-width: 640px) {
   .toolbar {
-    bottom: 19px;
-    gap: 1px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    gap: 0;
+    padding: 0 12px;
+    width: 100%;
+    justify-content: space-evenly;
   }
-  .toolbar > .icon {
-    width: clamp(30px, 10vw, 40px);
+  .toolbar > button,
+  .tool-picker > button,
+  .board-options > button {
+    font-size: 13px;
+    padding: 0 5px;
   }
-  .add span {
-    display: none;
+  .board-history {
+    top: 6px;
+    left: 8px;
   }
-  .top-left,
-  .top-right {
-    top: 13px;
+  .toolbar .popup {
+    bottom: calc(100% + 6px);
   }
-  .zoom {
-    top: 64px;
-    left: 15px;
-  }
-  .customize {
-    top: 64px;
-    right: 15px;
-  }
-
   .palette {
     gap: 6px;
   }
@@ -1161,10 +1125,33 @@ section p {
   }
 }
 @media (max-width: 370px) {
-  .toolbar > .icon {
-    width: 9vw;
+  .toolbar {
+    padding: 0 4px;
+  }
+  .toolbar > button,
+  .tool-picker > button,
+  .board-options > button {
+    font-size: 12px;
+    padding: 0 4px;
+  }
+  .toolbar .tool-picker > button svg,
+  .toolbar .board-options > button svg {
+    display: none;
   }
   .placement-hint {
     font-size: 11px;
+  }
+}
+
+.workspace-header .right > a:not(.primary) {
+  color: var(--muted);
+  padding: 10px 0;
+}
+.workspace-header .right > a:not(.primary):hover {
+  color: var(--text);
+}
+@media (max-width: 370px) {
+  .lab .workspace-header .right a:not(.primary) {
+    display: none;
   }
 }

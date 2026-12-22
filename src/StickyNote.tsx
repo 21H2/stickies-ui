@@ -846,6 +846,8 @@ export const StickyNote = forwardRef<StickyNoteHandle, StickyNoteProps>(function
           ? 'image'
           : 'drag'
     if (!n.back && mode === 'drag' && (tool === 'text' || tool === 'list')) {
+      // Keep the browser's pointer focus step from blurring the new editor.
+      e.preventDefault()
       if (block && tool === 'text') setEdit(Number(block.dataset.block))
       else addText(tool === 'list', x - 6, y - fontSize * 0.54)
       onToolDone?.()
