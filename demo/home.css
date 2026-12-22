@@ -1,0 +1,257 @@
+.home {
+  --regular: 'HM Slussen Regular Extended', 'HM Sans Regular', Arial, sans-serif;
+  --semibold: 'HM Slussen Semibold Extended', 'HM Sans Semi Bold', Arial, sans-serif;
+  color: #171717;
+  background: #fff;
+  font: 400 16px/1.55 var(--regular);
+  overflow: clip;
+  padding: 0 5.6vw;
+}
+.home a,
+.home button:not(.sk-note *) {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: inherit;
+  text-decoration: none;
+  font: 400 14px/1.4 var(--regular);
+  letter-spacing: -0.015em;
+  padding: 10px 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.home a svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 1.6;
+  transition: transform 0.2s;
+}
+.home a:hover svg {
+  transform: translate(2px, -2px);
+}
+.home a:hover,
+.home button:not(.sk-note *):hover {
+  color: #936023;
+}
+.home nav,
+.home footer {
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 3vw, 58px);
+  max-width: 1480px;
+  margin: auto;
+  padding: 26px 0;
+}
+.home nav a:first-child {
+  margin-right: auto;
+  font-weight: 650;
+  font-size: 17px;
+  letter-spacing: -0.045em;
+}
+.home nav span {
+  color: #736f68;
+  margin-left: 4px;
+  font-size: 12px;
+  letter-spacing: 0;
+  font-weight: 480;
+}
+.home footer a:last-child {
+  margin-left: auto;
+}
+.hero,
+.feature {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: 7%;
+  width: min(100%, 1250px);
+  margin: auto;
+}
+.hero {
+  min-height: calc(100svh - 100px);
+  padding: 55px 0 100px;
+  box-sizing: border-box;
+}
+.home h1,
+.home h2 {
+  font-family: var(--semibold);
+  font-weight: 600;
+  font-style: normal;
+  margin: 0;
+  line-height: 0.99;
+  letter-spacing: -0.047em;
+}
+.home h1 {
+  font-size: clamp(72px, 9vw, 132px);
+  margin-left: -0.045em;
+}
+.home p {
+  margin: 24px 0;
+  max-width: 36ch;
+  color: #343434;
+  letter-spacing: -0.014em;
+  text-wrap: pretty;
+}
+.intro p {
+  font-size: clamp(16px, 1.32vw, 20px);
+  line-height: 1.48;
+  margin-bottom: 38px;
+  max-width: 33ch;
+}
+.home code {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+}
+.copy {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+}
+.home .copy button {
+  gap: 13px;
+}
+.copy code {
+  font-size: 15px;
+  font-weight: 450;
+}
+.copy span {
+  position: absolute;
+  left: 100%;
+  margin-left: 10px;
+  top: 10px;
+  font-size: 13px;
+  color: #546845;
+}
+.copy textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+.examples {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 670/680;
+}
+.papers {
+  width: 0;
+  transform-origin: top left;
+}
+.home button.reset {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 104%;
+  transform: translateX(-50%);
+  color: #6c6a66;
+  font-size: 13px;
+}
+.feature {
+  max-width: 1010px;
+  padding: clamp(92px, 11vw, 178px) 0;
+  grid-template-columns: 1fr 1fr;
+  gap: 12%;
+}
+.home h2 {
+  font-size: clamp(32px, 3.45vw, 48px);
+  letter-spacing: -0.043em;
+}
+.specimen {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  justify-self: center;
+}
+.home .specimen button.reset {
+  top: 116%;
+}
+.install {
+  grid-template-columns: 0.9fr 1.1fr;
+}
+.install > div {
+  min-width: 0;
+}
+.install pre {
+  max-width: 100%;
+  overflow: auto;
+  font-size: clamp(11px, 1vw, 14px);
+  line-height: 1.65;
+  color: #42413c;
+}
+.home footer {
+  padding: 55px 0;
+}
+@media (max-width: 800px) {
+  .home {
+    padding: 0 6vw;
+  }
+  .home nav,
+  .home footer {
+    gap: 18px;
+  }
+  .home nav a[href='#features'] {
+    display: none;
+  }
+  .hero,
+  .feature {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 65px;
+    text-align: center;
+    justify-items: center;
+  }
+  .hero {
+    padding: 64px 0 95px;
+    min-height: 0;
+  }
+  .examples {
+    max-width: 530px;
+  }
+  .home h1 {
+    font-size: clamp(68px, 18vw, 100px);
+  }
+  .home p {
+    margin: 20px auto;
+  }
+  .copy {
+    margin: auto;
+  }
+  .feature {
+    padding: 85px 0;
+  }
+  .specimen {
+    grid-row: 2;
+  }
+  .install > div {
+    max-width: 100%;
+  }
+  .install pre {
+    text-align: left;
+  }
+}
+@media (max-width: 540px) {
+  .home nav a:last-child,
+  .home nav span {
+    display: none;
+  }
+  .home nav {
+    padding: 16px 0;
+  }
+  .hero {
+    padding: 42px 0 68px;
+    gap: 38px;
+  }
+  .home footer {
+    gap: 13px;
+  }
+  .home footer a,
+  .home nav a {
+    font-size: 13px;
+  }
+  .copy span {
+    left: 50%;
+    transform: translateX(-50%);
+    top: -12px;
+  }
+  .home footer a svg {
+    display: none;
+  }
+}

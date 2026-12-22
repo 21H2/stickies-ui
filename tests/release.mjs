@@ -14,7 +14,7 @@ try {
     },
     { ...createNote({ x: 180, y: 180, format: 'Wide', curl: 32 }), id: 'quick' },
   )
-  await page.goto('http://127.0.0.1:5173')
+  await page.goto('http://127.0.0.1:5173/?playground')
   const note = page.locator('.sk-note')
   await page.waitForSelector('.sk-rendered')
   const cdp = await page.context().newCDPSession(page)

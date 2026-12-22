@@ -12,7 +12,7 @@ try {
     if (!localStorage.getItem('stickies-playground-v1'))
       localStorage.setItem('stickies-playground-v1', JSON.stringify([n]))
   }, n)
-  await p.goto('http://127.0.0.1:5173/')
+  await p.goto('http://127.0.0.1:5173/?playground')
   const paper = p.locator('.sk-note')
   await paper.waitFor()
   await p.waitForTimeout(400)

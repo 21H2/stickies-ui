@@ -4,7 +4,7 @@ Editable React notes with WebGL 2 rendering, a TypeScript sheet solver, and an o
 
 ## Run the playground
 
-Use Node 24 or later. Run `npm ci` and `npm run dev`. The playground saves the board in local storage. Uploaded images are resized locally and saved with the notes. Export the board as JSON from the three-dot menu if you need a snapshot.
+Use Node 24 or later. Run `npm ci` and `npm run dev`. The [homepage](https://stickies-ui.vercel.app/) has live examples you can rearrange without affecting saved notes. Open [Playground](https://stickies-ui.vercel.app/?playground) to work on your board or [Paper lab](https://stickies-ui.vercel.app/?lab) to tune materials. The playground saves the board in local storage. Uploaded images are resized locally and saved with the notes. Export the board as JSON from the three-dot menu if you need a snapshot.
 
 - Click a note to customize it. Drag the body to reposition it. Double-click to write or edit. Pull any edge or corner to peel. Release partway to keep the remaining glue attached. Hold or rub the strip to bond it again. Space presses a focused note down.
 - Use **P** for Pick & place, **V** to select, **H** to pan, **N** for a new note, **D** to draw, **L** to add a task and **T** to type or move an image. Press Enter in a checklist to add another task. Escape finishes editing. Undo and redo use the usual keyboard shortcuts.
@@ -107,4 +107,5 @@ For custom renderers, initialize `motion()`, call `advance(state, note, dt)` at 
 - With the dev server running on port 5173, run `npx playwright install chromium` if necessary and `npm run test:browser` for the interaction suite.
 - `npm run test:interaction` checks fast releases, rotation, interrupted curls, touch and click-to-place.
 - `npm run test:material` exercises eight peel directions, pressure, touch, visibility parity and exposure recovery in Chromium.
+- `node tests/home.mjs` verifies responsive layouts, clipboard actions, note interactions, and navigation.
 - `node tests/view.mjs` captures desktop and mobile previews. `node tests/speed.mjs` measures the five-note wind scene.

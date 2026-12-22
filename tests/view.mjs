@@ -5,7 +5,7 @@ p.on('pageerror', console.error)
 p.on('console', (m) => {
   if (m.type() === 'error') console.log(m.text())
 })
-await p.goto('http://127.0.0.1:5173')
+await p.goto('http://127.0.0.1:5173/?playground')
 await p.waitForSelector('.sk-note')
 await p.evaluate(() => document.fonts.ready)
 for (const [width, height] of [

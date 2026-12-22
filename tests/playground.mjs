@@ -12,7 +12,7 @@ try {
     if (m.type() === 'error') console.log(m.text())
   })
   p.setDefaultTimeout(5500)
-  await p.goto('http://127.0.0.1:5173')
+  await p.goto('http://127.0.0.1:5173/?playground')
   await p.waitForSelector('.sk-note')
   await p.evaluate(() => document.fonts.ready)
   const button = (name) => p.getByRole('button', { name, exact: true })

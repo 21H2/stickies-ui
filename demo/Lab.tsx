@@ -285,7 +285,7 @@ export default function Lab() {
       <div className="cal">
         <header>
           <h2>Paper lab</h2>
-          <a href="./">
+          <a href="?playground">
             <ArrowLeft size={14} /> Board
           </a>
         </header>
